@@ -1,0 +1,54 @@
+{
+  "title": "Daily Brief",
+  "date_range": "Saturday, July 18, 2026",
+  "subject": "Daily Brief — July 18, 2026",
+  "summary": [
+    "Two calendar events today, no conflicts — first one at 9:00 AM",
+    "3 reminders open, 1 overdue since Wednesday — worth clearing before the week resets",
+    "Clear and mild, good day to walk instead of taking the subway",
+    "2 active Lattice experiments touch today: morning-routine and gym-presence"
+  ],
+  "stories": [
+    {
+      "section": "Today",
+      "headline": "Calendar",
+      "bullets": [
+        "9:00 AM — Team standup (30 min)",
+        "1:00 PM — Dentist appointment",
+        "6:30 PM — Dinner with Sam"
+      ]
+    },
+    {
+      "section": "Today",
+      "headline": "Reminders",
+      "bullets": [
+        "Overdue (since Wed): Renew passport",
+        "Buy groceries",
+        "Call the super about the radiator"
+      ]
+    },
+    {
+      "section": "Today",
+      "headline": "Weather — Park Slope, Brooklyn",
+      "bullets": [
+        "High 78°F, low 64°F, clear skies",
+        "Good walking weather — no need for the subway either way"
+      ]
+    },
+    {
+      "section": "Currently Working On",
+      "headline": "Active in the Lattice",
+      "bullets": [
+        "morning-routine (active) — today's early standup is a real test of the frictionless-morning design",
+        "gym-presence (active) — no gym block on today's calendar; nothing scheduled means nothing walked past"
+      ],
+      "framing_watch": "Both experiments are about removing friction, not adding willpower — today's dentist appointment already breaks the morning shape, so the honest move is to protect the evening instead of forcing the morning."
+    }
+  ],
+  "sources_consulted": [
+    "Apple Calendar",
+    "Apple Reminders",
+    "Weather forecast (Park Slope, Brooklyn)",
+    "Lattice wiki (read-only)"
+  ]
+}

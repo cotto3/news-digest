@@ -1,5 +1,6 @@
 """Tests for render.py — focused on the sources-rendering change."""
 
+import json
 import os
 import sys
 import unittest
@@ -34,7 +35,6 @@ class RenderSourcesConsultedTests(unittest.TestCase):
         # Regression: the research agent sometimes serializes sources_consulted
         # as a JSON string instead of a list. It used to leak literal brackets
         # into the email footer; now it should parse and render like a list.
-        import json
         stringified = json.dumps([
             {"name": "BBC", "url": "https://www.bbc.com/news"},
             {"name": "CNN", "url": "https://www.cnn.com/world"},
@@ -122,6 +122,33 @@ class RenderEndToEndTests(unittest.TestCase):
         self.assertIn("Sources consulted", html)
         self.assertIn('href="https://www.bbc.com/news"', html)
         self.assertIn('href="https://www.rt.com/"', html)
+
+
+class RenderDailyBriefTests(unittest.TestCase):
+    def _load_example(self):
+        path = os.path.join(
+            os.path.dirname(__file__), "..", "examples", "daily-brief.json"
+        )
+        with open(path) as f:
+            return json.load(f)
+
+    def test_example_fixture_renders_all_sections(self):
+        data = self._load_example()
+        html = render.render("daily-brief", data)
+
+        self.assertIn("Daily Brief", html)
+        self.assertIn("Team standup", html)
+        self.assertIn("Renew passport", html)
+        self.assertIn("Park Slope, Brooklyn", html)
+        self.assertIn("morning-routine (active)", html)
+        self.assertIn("Lattice wiki (read-only)", html)
+
+    def test_plain_string_sources_render_without_links(self):
+        data = self._load_example()
+        html = render.render("daily-brief", data)
+
+        self.assertIn(">Apple Calendar</span>", html)
+        self.assertNotIn("<a ", html)
 
 
 if __name__ == "__main__":
