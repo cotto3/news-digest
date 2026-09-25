@@ -135,7 +135,7 @@ class RenderEditorialStyleTests(unittest.TestCase):
 
 ### Task 3: Docs
 
-**Status:** in_progress
+**Status:** complete
 **Review base:** 6c2947da17e0ae85d5334380c9fb00f20f47596e
 
 **Files:**
