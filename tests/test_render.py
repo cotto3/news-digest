@@ -198,5 +198,67 @@ class RenderEditorialStyleTests(unittest.TestCase):
         self.assertIn("border-top:3px solid #123456", html)
 
 
+class SendEmailTests(unittest.TestCase):
+    def _run(self, env, returncode=0):
+        from unittest import mock
+        done = mock.Mock(returncode=returncode, stdout='{"id":"x"}', stderr="boom")
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(render.subprocess, "run", return_value=done) as run, \
+                mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            render.send_email("<p>hi</p>", "Subj")
+        return json.loads(run.call_args.args[0][-1])
+
+    def test_missing_api_key_exits(self):
+        with self.assertRaises(SystemExit):
+            self._run({})
+
+    def test_comma_separated_recipients_are_split_and_trimmed(self):
+        payload = self._run({"RESEND_API_KEY": "k", "DIGEST_TO_EMAIL": "a@x.com, b@y.com"})
+        self.assertEqual(payload["to"], ["a@x.com", "b@y.com"])
+        self.assertEqual(payload["from"], "digest@morningtide.news")
+        self.assertEqual(payload["subject"], "Subj")
+
+    def test_curl_failure_exits(self):
+        with self.assertRaises(SystemExit):
+            self._run({"RESEND_API_KEY": "k"}, returncode=7)
+
+
+class MainCliTests(unittest.TestCase):
+    """The remote triggers call `render.py --template <name> --data <file> --send`."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.data = os.path.join(self.tmp.name, "d.json")
+        with open(self.data, "w") as f:
+            json.dump({**RenderAccentTests.DATA, "subject": "S"}, f)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _main(self, *argv):
+        from unittest import mock
+        with mock.patch.object(sys, "argv", ["render.py", *argv]), \
+                mock.patch.object(render, "send_email") as send, \
+                mock.patch("builtins.print") as out:
+            render.main()
+        return send, out
+
+    def test_output_writes_file_and_does_not_send(self):
+        path = os.path.join(self.tmp.name, "out.html")
+        send, _ = self._main("--template", "iran-daily", "--data", self.data, "--output", path)
+        with open(path) as f:
+            self.assertIn(render.ACCENTS["iran-daily"], f.read())
+        send.assert_not_called()
+
+    def test_send_uses_subject_from_data(self):
+        send, _ = self._main("--template", "nyc-weekly", "--data", self.data, "--send")
+        self.assertEqual(send.call_args.args[1], "S")
+
+    def test_no_flags_prints_html(self):
+        _, out = self._main("--template", "global-weekly", "--data", self.data)
+        self.assertIn("Morningtide", out.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()
