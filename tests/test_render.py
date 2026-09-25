@@ -151,5 +151,26 @@ class RenderDailyBriefTests(unittest.TestCase):
         self.assertNotIn("<a ", html)
 
 
+class RenderAccentTests(unittest.TestCase):
+    DATA = {"title": "T", "date_range": "D", "summary": ["s"],
+            "stories": [{"section": "S", "headline": "H", "bullets": ["b"]}],
+            "sources_consulted": []}
+
+    def test_each_known_template_uses_its_accent(self):
+        for name, accent in render.ACCENTS.items():
+            with self.subTest(name=name):
+                self.assertIn(accent, render.render(name, self.DATA))
+
+    def test_all_trigger_templates_have_accents(self):
+        for name in ("iran-daily", "global-weekly", "nyc-weekly",
+                     "agentic-weekly", "indie-saas-weekly", "daily-brief"):
+            self.assertIn(name, render.ACCENTS)
+
+    def test_unknown_template_falls_back_to_default_accent(self):
+        html = render.render("no-such-digest", self.DATA)
+        self.assertIn(render.DEFAULT_ACCENT, html)
+        self.assertNotIn("$accent", html)
+
+
 if __name__ == "__main__":
     unittest.main()

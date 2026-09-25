@@ -9,6 +9,22 @@ import sys
 from datetime import date
 from string import Template
 
+INK, BODY, MUTED, RULE = "#1c1a17", "#33302b", "#7a7368", "#ddd5c7"
+SERIF = "Georgia,'Times New Roman',serif"
+SANS = "-apple-system,'Helvetica Neue',Arial,sans-serif"
+
+# Per-digest accent colour, keyed by --template name. Every digest shares
+# templates/base.html; unknown names fall back to ink.
+ACCENTS = {
+    "iran-daily": "#8b2a1f",
+    "global-weekly": "#1f3a5f",
+    "nyc-weekly": "#2f5d3a",
+    "agentic-weekly": "#5b3a7a",
+    "indie-saas-weekly": "#a4521f",
+    "daily-brief": "#8a6a1f",
+}
+DEFAULT_ACCENT = INK
+
 
 def load_template(template_name: str) -> str:
     template_dir = os.path.join(os.path.dirname(__file__), "templates")
@@ -121,7 +137,8 @@ def render_extra_sections(data: dict) -> str:
 
 
 def render(template_name: str, data: dict) -> str:
-    template_str = load_template(template_name)
+    accent = ACCENTS.get(template_name, DEFAULT_ACCENT)
+    template_str = load_template("base")
     t = Template(template_str)
     return t.safe_substitute(
         title=data.get("title", "News Digest"),
@@ -130,6 +147,7 @@ def render(template_name: str, data: dict) -> str:
         stories=render_stories(data.get("stories", [])),
         extra_sections=render_extra_sections(data),
         sources_consulted=render_sources_consulted(data.get("sources_consulted", "")),
+        accent=accent,
     )
 
 
