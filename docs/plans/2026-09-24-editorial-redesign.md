@@ -81,7 +81,7 @@ Change `render()` to `accent = ACCENTS.get(template_name, DEFAULT_ACCENT)`, load
 
 ### Task 2: Editorial styling
 
-**Status:** in_progress
+**Status:** complete
 **Review base:** 91967811d79328e89a2fe9ba86eff1e444fe1831
 
 **Files:**
