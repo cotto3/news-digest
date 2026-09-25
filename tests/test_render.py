@@ -172,5 +172,31 @@ class RenderAccentTests(unittest.TestCase):
         self.assertNotIn("$accent", html)
 
 
+class RenderEditorialStyleTests(unittest.TestCase):
+    def test_email_is_light_only_and_table_based(self):
+        html = render.render("global-weekly", RenderAccentTests.DATA)
+        self.assertIn('name="color-scheme" content="light only"', html)
+        self.assertIn('role="presentation"', html)
+        self.assertIn("Morningtide", html)
+
+    def test_framing_watch_uses_accent_rule_not_yellow_box(self):
+        stories = [{"section": "S", "headline": "H", "bullets": ["b"],
+                    "framing_watch": "RT emphasizes X"}]
+        html = render.render_stories(stories, accent="#123456")
+        self.assertNotIn("#fef9e7", html)
+        self.assertIn("border-left:2px solid #123456", html)
+        self.assertIn("RT emphasizes X", html)
+
+    def test_stories_are_not_boxed_cards(self):
+        html = render.render_stories([{"section": "S", "headline": "H", "bullets": ["b"]}])
+        self.assertNotIn("border-radius", html)
+        self.assertIn("Georgia", html)
+
+    def test_extra_sections_are_table_rows_with_accent(self):
+        html = render.render_extra_sections({"what_to_watch": ["x"]}, accent="#123456")
+        self.assertTrue(html.startswith("<tr>"))
+        self.assertIn("border-top:3px solid #123456", html)
+
+
 if __name__ == "__main__":
     unittest.main()

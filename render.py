@@ -33,44 +33,44 @@ def load_template(template_name: str) -> str:
         return f.read()
 
 
-def render_stories(stories: list[dict]) -> str:
+def _label(text, accent, margin="0 0 12px"):
+    return (f'<p style="margin:{margin};font-family:{SANS};font-size:11px;font-weight:700;'
+            f'letter-spacing:2px;text-transform:uppercase;color:{accent}">{text}</p>\n')
+
+
+def _list(items, size=16):
+    html = f'<ul style="margin:0;padding-left:20px;font-family:{SERIF};color:{BODY}">\n'
+    for item in items:
+        html += f'<li style="margin:0 0 8px;font-size:{size}px;line-height:1.55">{item}</li>\n'
+    return html + "</ul>\n"
+
+
+def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
     html = ""
     current_section = None
     for story in stories:
         section = story.get("section", "")
         if section != current_section:
-            if current_section is not None:
-                html += '<div style="height:8px"></div>\n'
             current_section = section
-            html += (
-                f'<h2 style="margin:28px 0 16px;padding:0 0 0 12px;font-size:13px;'
-                f'text-transform:uppercase;letter-spacing:0.8px;color:#888;'
-                f'font-weight:600;border-left:3px solid #1a1a1a">{section}</h2>\n'
-            )
+            html += (f'<p style="margin:36px 0 22px;padding:0 0 8px;border-bottom:1px solid {RULE};'
+                     f'font-family:{SANS};font-size:11px;font-weight:700;letter-spacing:2px;'
+                     f'text-transform:uppercase;color:{accent}">{section}</p>\n')
+        else:
+            html += f'<div style="margin:6px 0 24px;width:48px;border-top:1px solid {RULE};font-size:0;line-height:0">&nbsp;</div>\n'
 
-        html += (
-            f'<div style="margin:0 0 20px;padding:16px 16px 12px;'
-            f'border:1px solid #eee;border-radius:6px">\n'
-        )
-        html += (
-            f'<h3 style="margin:0 0 10px;font-size:16px;font-weight:600;'
-            f'line-height:1.3;color:#1a1a1a">{story["headline"]}</h3>\n'
-        )
-        html += '<ul style="margin:0 0 10px;padding-left:20px;color:#333">\n'
-        for point in story.get("bullets", []):
-            html += f'<li style="margin-bottom:4px;font-size:14px">{point}</li>\n'
-        html += "</ul>\n"
+        html += (f'<h2 style="margin:0 0 12px;font-family:{SERIF};font-size:21px;line-height:1.3;'
+                 f'font-weight:700;color:{INK}">{story["headline"]}</h2>\n')
+        html += _list(story.get("bullets", []))
 
         framing = story.get("framing_watch")
         if framing:
-            html += (
-                f'<div style="background:#fef9e7;padding:10px 12px;margin:0 0 10px;'
-                f'font-size:13px;border-radius:4px;border-left:3px solid #f0c040;'
-                f'color:#5a4e1a;line-height:1.4">'
-                f'<strong>Framing Watch:</strong> {framing}</div>\n'
-            )
+            html += (f'<div style="margin:14px 0 8px;padding:2px 0 2px 16px;border-left:2px solid {accent}">'
+                     f'<span style="font-family:{SANS};font-size:10px;font-weight:700;letter-spacing:1.5px;'
+                     f'text-transform:uppercase;color:{accent}">Framing Watch</span><br>'
+                     f'<span style="font-family:{SERIF};font-size:14.5px;font-style:italic;line-height:1.55;'
+                     f'color:{MUTED}">{framing}</span></div>\n')
 
-        html += "</div>\n"
+        html += '<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>\n'
 
     return html
 
@@ -93,46 +93,27 @@ def render_sources_consulted(sources) -> str:
     parts = []
     for s in sources:
         if isinstance(s, dict) and "name" in s and "url" in s:
-            parts.append(
-                f'<a href="{s["url"]}" style="color:#666;text-decoration:none;'
-                f'border-bottom:1px solid #ddd">{s["name"]}</a>'
-            )
+            parts.append(f'<a href="{s["url"]}" style="color:{MUTED};text-decoration:underline;'
+                         f'text-decoration-color:{RULE}">{s["name"]}</a>')
         elif isinstance(s, str):
-            parts.append(f'<span style="color:#666">{s}</span>')
+            parts.append(f'<span style="color:{MUTED}">{s}</span>')
     return " &middot; ".join(parts)
 
 
-def render_summary(summary: list[str]) -> str:
-    html = '<ul style="margin:0;padding-left:20px;color:#333">\n'
-    for point in summary:
-        html += (
-            f'<li style="margin-bottom:6px;font-size:14px;'
-            f'line-height:1.5">{point}</li>\n'
-        )
-    html += "</ul>\n"
-    return html
+def render_summary(summary: list[str], accent=DEFAULT_ACCENT) -> str:
+    return _list(summary, size=17)
 
 
-def render_extra_sections(data: dict) -> str:
+def render_extra_sections(data: dict, accent=DEFAULT_ACCENT) -> str:
     html = ""
     for key in ("this_week", "what_to_watch"):
         section = data.get(key)
         if not section:
             continue
         title = "This Week in NYC" if key == "this_week" else "What to Watch"
-        html += (
-            f'<div style="margin:0;padding:16px 28px 20px;'
-            f'background:#f8f9fa;border-top:1px solid #e8e8e8">\n'
-            f'<p style="margin:0 0 10px;font-size:13px;text-transform:uppercase;'
-            f'letter-spacing:0.8px;color:#888;font-weight:600">{title}</p>\n'
-            f'<ul style="margin:0;padding-left:20px;color:#333">\n'
-        )
-        for item in section:
-            html += (
-                f'<li style="margin-bottom:6px;font-size:14px;'
-                f'line-height:1.5">{item}</li>\n'
-            )
-        html += "</ul>\n</div>\n"
+        html += (f'<tr><td style="padding:8px 40px 28px"><div style="background:#f3ede3;'
+                 f'border-top:3px solid {accent};padding:20px 24px 12px">\n'
+                 + _label(title, accent) + _list(section, size=15) + '</div></td></tr>\n')
     return html
 
 
@@ -143,9 +124,9 @@ def render(template_name: str, data: dict) -> str:
     return t.safe_substitute(
         title=data.get("title", "News Digest"),
         date_range=data.get("date_range", str(date.today())),
-        summary=render_summary(data.get("summary", [])),
-        stories=render_stories(data.get("stories", [])),
-        extra_sections=render_extra_sections(data),
+        summary=render_summary(data.get("summary", []), accent),
+        stories=render_stories(data.get("stories", []), accent),
+        extra_sections=render_extra_sections(data, accent),
         sources_consulted=render_sources_consulted(data.get("sources_consulted", "")),
         accent=accent,
     )
