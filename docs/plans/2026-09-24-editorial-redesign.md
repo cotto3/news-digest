@@ -16,7 +16,7 @@ Run all tests from the repo root: `python3 -m unittest tests.test_render -v`
 
 ### Task 1: Accent map and single base template
 
-**Status:** in_progress
+**Status:** complete
 **Review base:** 4d7ed06cfa7ab53db54bf36c32561e1010f6d425
 
 **Files:**
@@ -142,3 +142,7 @@ class RenderEditorialStyleTests(unittest.TestCase):
 Replace the `templates/*.html` bullet with: "`templates/base.html` — the single email template (Python `string.Template`). Every digest renders through it; per-digest accent colours live in `ACCENTS` in `render.py`. Add a digest by adding an `ACCENTS` entry, not a template file."
 
 Commit — `git commit -m "docs: single base template + ACCENTS"`
+
+## Deferred follow-ups
+
+- Task 1 review: `examples/` has no fixture for `iran-daily` or `nyc-weekly`, so the CLI isn't exercised end-to-end for those two digests. Add example JSON if fixture parity matters.
