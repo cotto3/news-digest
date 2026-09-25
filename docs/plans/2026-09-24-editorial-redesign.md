@@ -16,7 +16,8 @@ Run all tests from the repo root: `python3 -m unittest tests.test_render -v`
 
 ### Task 1: Accent map and single base template
 
-**Status:** pending
+**Status:** in_progress
+**Review base:** 4d7ed06cfa7ab53db54bf36c32561e1010f6d425
 
 **Files:**
 - Modify: `render.py` (add `ACCENTS`, `DEFAULT_ACCENT`; change `render()`)
@@ -119,7 +120,7 @@ class RenderEditorialStyleTests(unittest.TestCase):
 **Step 2: Run — expect FAIL.**
 
 **Step 3: Implement.** Copy the approved prototype verbatim:
-- `templates/base.html` ← `<scratchpad>/proto/templates/base.html`, except the footer label text must read `Sources consulted` (CSS uppercases it; the existing end-to-end test asserts that exact casing).
+- `templates/base.html` ← `/private/tmp/claude-501/-Users-christian-LocalCodingProjects-CodingProjects-news-digest/e435ba15-5f39-47c1-9692-689ae0280e18/scratchpad/proto/templates/base.html` (prototype renderer: `.../scratchpad/proto/render.py`), except the footer label text must read `Sources consulted` (CSS uppercases it; the existing end-to-end test asserts that exact casing).
 - `render.py` renderers ← the prototype's `_label`, `_list`, `render_stories(stories, accent=DEFAULT_ACCENT)`, `render_summary(summary, accent=DEFAULT_ACCENT)`, `render_extra_sections(data, accent=DEFAULT_ACCENT)`, and the restyled link in `render_sources_consulted`. **Keep `render_sources_consulted`'s docstring and recovery logic untouched** — only the inline styles change.
 - Stories: a section change emits an accent label with a `RULE` hairline; a repeat section emits a 48px hairline spacer; headline `<h2>` Georgia 21px; bullets via `_list`; framing watch = `border-left:2px solid {accent}` block with a small caps label and italic muted text.
 - `render()` passes `accent` into `render_summary`, `render_stories`, `render_extra_sections`.
