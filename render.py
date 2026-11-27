@@ -5,6 +5,7 @@ import argparse
 import html as htmllib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import date
@@ -14,6 +15,8 @@ from urllib.parse import urlsplit
 INK, BODY, MUTED, RULE = "#1c1a17", "#33302b", "#7a7368", "#ddd5c7"
 SERIF = "Georgia,'Times New Roman',serif"
 SANS = "-apple-system,'Helvetica Neue',Arial,sans-serif"
+DEV_SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"
+MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
 
 # Per-digest accent colour, keyed by --template name. Every digest shares
 # templates/base.html; unknown names fall back to ink.
@@ -27,6 +30,31 @@ ACCENTS = {
 }
 DEFAULT_ACCENT = INK
 
+# Style profiles. "news" is the newspaper look and must keep rendering
+# byte-for-byte (tests/fixtures/news_golden guards it). "dev" is the modern
+# dev-newsletter look for the tech weeklies.
+PROFILES = {
+    "news": {
+        "name": "news", "page_bg": "#efe9df", "card_bg": "#fbf8f3", "ink": INK,
+        "body": BODY, "muted": MUTED, "rule": RULE, "footer_rule": INK, "box_bg": "#f3ede3",
+        "head_font": SERIF, "body_font": SERIF, "label_font": SANS,
+        "brief_label": "In Brief", "body_size": 16, "summary_size": 17,
+    },
+    "dev": {
+        "name": "dev", "page_bg": "#f4f4f5", "card_bg": "#ffffff", "ink": "#18181b",
+        "body": "#3f3f46", "muted": "#71717a", "rule": "#e4e4e7", "footer_rule": "#e4e4e7",
+        "box_bg": "#fafafa", "head_font": DEV_SANS, "body_font": DEV_SANS,
+        "label_font": DEV_SANS, "brief_label": "TL;DR", "body_size": 15, "summary_size": 15.5,
+    },
+}
+NEWS = PROFILES["news"]
+DEV = PROFILES["dev"]
+STYLES = {"agentic-weekly": "dev", "indie-saas-weekly": "dev"}
+
+
+def profile_for(template_name: str) -> dict:
+    return PROFILES[STYLES.get(template_name, "news")]
+
 
 def load_template(template_name: str) -> str:
     template_dir = os.path.join(os.path.dirname(__file__), "templates")
@@ -35,13 +63,71 @@ def load_template(template_name: str) -> str:
         return f.read()
 
 
-def _label(text, accent, margin="0 0 12px"):
-    return (f'<p style="margin:{margin};font-family:{SANS};font-size:11px;font-weight:700;'
+def _is_dev(profile) -> bool:
+    return profile["name"] == "dev"
+
+
+_CODE_RE = re.compile(r"`([^`\n]+)`")
+
+
+def _code_chips(text: str) -> str:
+    """Turn `backtick` spans into inline monospace chips (dev profile only)."""
+    if not isinstance(text, str):
+        return text
+    return _CODE_RE.sub(
+        lambda m: (f'<code style="font-family:{MONO};font-size:0.88em;background:#f4f4f5;'
+                   f'border:1px solid #e4e4e7;border-radius:4px;padding:1px 5px;color:#18181b">'
+                   f'{htmllib.escape(m.group(1), quote=False)}</code>'),
+        text)
+
+
+_DATE_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+
+
+def _format_dates(text: str) -> str:
+    """Rewrite ISO dates as 'Mar 23, 2026'; leave invalid ones alone."""
+    def fmt(m):
+        try:
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return m.group(0)
+        return f"{d:%b} {d.day}, {d.year}"
+    return _DATE_RE.sub(fmt, text) if isinstance(text, str) else text
+
+
+def _tint(hex_colour: str, alpha: float = 0.07) -> str:
+    """Blend a #rrggbb colour onto white — email clients lack reliable rgba()."""
+    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
+    mix = lambda c: round(255 - (255 - c) * alpha)  # noqa: E731
+    return f"#{mix(r):02x}{mix(g):02x}{mix(b):02x}"
+
+
+_TRY_RE = re.compile(r"^\s*\**\s*try this\s*\**\s*[:—–-]\s*\**\s*", re.IGNORECASE)
+
+
+def _split_try_this(bullets):
+    """Separate 'Try this:' bullets from the rest; returns (others, tips)."""
+    others, tips = [], []
+    for b in bullets:
+        m = _TRY_RE.match(b) if isinstance(b, str) else None
+        if m:
+            tip = b[m.end():]
+            tips.append(tip[:1].upper() + tip[1:])
+        else:
+            others.append(b)
+    return others, tips
+
+
+def _label(text, accent, margin="0 0 12px", profile=NEWS):
+    return (f'<p style="margin:{margin};font-family:{profile["label_font"]};font-size:11px;font-weight:700;'
             f'letter-spacing:2px;text-transform:uppercase;color:{accent}">{text}</p>\n')
 
 
-def _list(items, size=16):
-    html = f'<ul style="margin:0;padding-left:20px;font-family:{SERIF};color:{BODY}">\n'
+def _list(items, size=16, profile=NEWS):
+    if _is_dev(profile):
+        items = [_code_chips(i) for i in items]
+    html = (f'<ul style="margin:0;padding-left:20px;font-family:{profile["body_font"]};'
+            f'color:{profile["body"]}">\n')
     for item in items:
         html += f'<li style="margin:0 0 8px;font-size:{size}px;line-height:1.55">{item}</li>\n'
     return html + "</ul>\n"
@@ -61,13 +147,82 @@ def _linkable(url) -> bool:
         return False
 
 
-def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
+def render_masthead(title, date_range, accent=DEFAULT_ACCENT, profile=NEWS) -> str:
+    if not _is_dev(profile):
+        return (f'<tr><td style="padding:36px 40px 0;text-align:center">\n'
+                f'  <p style="margin:0 0 14px;font-family:{SANS};font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:{accent}">Morningtide</p>\n'
+                f'  <h1 style="margin:0;font-family:{SERIF};font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-0.5px;color:{INK}">{title}</h1>\n'
+                f'  <p style="margin:10px 0 0;font-family:{SERIF};font-size:15px;font-style:italic;color:{MUTED}">{date_range}</p>\n'
+                f'  <div style="margin:26px 0 0;border-top:3px solid {INK};height:3px;border-bottom:1px solid {INK};font-size:0;line-height:0">&nbsp;</div>\n'
+                f'</td></tr>\n')
+    f = profile["label_font"]
+    return (f'<tr><td style="padding:32px 40px 0">\n'
+            f'  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n'
+            f'    <td style="font-family:{f};font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{accent}">Morningtide</td>\n'
+            f'    <td align="right" style="font-family:{f};font-size:12px;color:{profile["muted"]}">{_format_dates(date_range)}</td>\n'
+            f'  </tr></table>\n'
+            f'  <h1 style="margin:14px 0 0;font-family:{profile["head_font"]};font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-0.5px;color:{profile["ink"]}">{title}</h1>\n'
+            f'  <div style="margin:22px 0 0;border-top:1px solid {profile["rule"]};font-size:0;line-height:0">&nbsp;</div>\n'
+            f'</td></tr>\n')
+
+
+def _render_story_dev(story, accent, profile, number):
+    """Body of one story in the dev profile. number is set on a section's first story."""
+    html = ""
+    if number is not None:
+        html += (f'<p style="margin:36px 0 18px;padding:0 0 10px;border-bottom:1px solid {profile["rule"]};'
+                 f'font-family:{profile["label_font"]};font-size:13px;font-weight:700;letter-spacing:0.3px;'
+                 f'color:{profile["ink"]}"><span style="font-family:{MONO};font-weight:600;color:{accent};'
+                 f'margin-right:10px">{number:02d}</span>{story.get("section", "")}</p>\n')
+    else:
+        html += '<div style="height:14px;font-size:0;line-height:0">&nbsp;</div>\n'
+
+    headline = _code_chips(story["headline"])
+    url = story.get("url")
+    if _linkable(url):
+        headline = (f'<a href="{htmllib.escape(url, quote=True)}" style="color:{profile["ink"]};'
+                    f'text-decoration:none">{headline}&nbsp;<span style="color:{accent}">&rarr;</span></a>')
+    html += (f'<h2 style="margin:0 0 10px;font-family:{profile["head_font"]};font-size:18px;line-height:1.35;'
+             f'font-weight:700;color:{profile["ink"]}">{headline}</h2>\n')
+
+    bullets, tips = _split_try_this(story.get("bullets", []))
+    if bullets:
+        html += _list(bullets, size=profile["body_size"], profile=profile)
+    for tip in tips:
+        html += (f'<div style="margin:12px 0 6px;padding:12px 16px;background:{_tint(accent)};'
+                 f'border-left:3px solid {accent};border-radius:0 6px 6px 0">'
+                 f'<span style="font-family:{profile["label_font"]};font-size:10px;font-weight:700;'
+                 f'letter-spacing:1.5px;text-transform:uppercase;color:{accent}">Try this</span><br>'
+                 f'<span style="font-family:{profile["body_font"]};font-size:14.5px;line-height:1.55;'
+                 f'color:{profile["body"]}">{_code_chips(tip)}</span></div>\n')
+
+    framing = story.get("framing_watch")
+    if framing:
+        html += (f'<div style="margin:14px 0 8px;padding:2px 0 2px 16px;border-left:2px solid {accent}">'
+                 f'<span style="font-family:{profile["label_font"]};font-size:10px;font-weight:700;'
+                 f'letter-spacing:1.5px;text-transform:uppercase;color:{accent}">Framing Watch</span><br>'
+                 f'<span style="font-family:{profile["body_font"]};font-size:14px;line-height:1.55;'
+                 f'color:{profile["muted"]}">{_code_chips(framing)}</span></div>\n')
+
+    return html + '<div style="height:10px;font-size:0;line-height:0">&nbsp;</div>\n'
+
+
+def render_stories(stories: list[dict], accent=DEFAULT_ACCENT, profile=NEWS) -> str:
     html = ""
     current_section = None
+    section_count = 0
     for story in stories:
         section = story.get("section", "")
-        if section != current_section:
+        new_section = section != current_section
+        if new_section:
             current_section = section
+            section_count += 1
+
+        if _is_dev(profile):
+            html += _render_story_dev(story, accent, profile, section_count if new_section else None)
+            continue
+
+        if new_section:
             html += (f'<p style="margin:36px 0 22px;padding:0 0 8px;border-bottom:1px solid {RULE};'
                      f'font-family:{SANS};font-size:11px;font-weight:700;letter-spacing:2px;'
                      f'text-transform:uppercase;color:{accent}">{section}</p>\n')
@@ -96,7 +251,7 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
     return html
 
 
-def render_sources_consulted(sources) -> str:
+def render_sources_consulted(sources, profile=NEWS) -> str:
     """Render sources_consulted as dot-separated linked HTML.
 
     Expected shape is a list of {"name", "url"} dicts. The research agent
@@ -111,45 +266,53 @@ def render_sources_consulted(sources) -> str:
             return sources
     if not sources:
         return ""
+    muted, rule = profile["muted"], profile["rule"]
     parts = []
     for s in sources:
         if isinstance(s, dict) and "name" in s and "url" in s:
-            parts.append(f'<a href="{s["url"]}" style="color:{MUTED};text-decoration:underline;'
-                         f'text-decoration-color:{RULE}">{s["name"]}</a>')
+            parts.append(f'<a href="{s["url"]}" style="color:{muted};text-decoration:underline;'
+                         f'text-decoration-color:{rule}">{s["name"]}</a>')
         elif isinstance(s, str):
-            parts.append(f'<span style="color:{MUTED}">{s}</span>')
+            parts.append(f'<span style="color:{muted}">{s}</span>')
     return " &middot; ".join(parts)
 
 
-def render_summary(summary: list[str], accent=DEFAULT_ACCENT) -> str:
-    return _list(summary, size=17)
+def render_summary(summary: list[str], accent=DEFAULT_ACCENT, profile=NEWS) -> str:
+    return _list(summary, size=profile["summary_size"], profile=profile)
 
 
-def render_extra_sections(data: dict, accent=DEFAULT_ACCENT) -> str:
+def render_extra_sections(data: dict, accent=DEFAULT_ACCENT, profile=NEWS) -> str:
     html = ""
     for key in ("this_week", "what_to_watch"):
         section = data.get(key)
         if not section:
             continue
         title = "This Week in NYC" if key == "this_week" else "What to Watch"
-        html += (f'<tr><td style="padding:8px 40px 28px"><div style="background:#f3ede3;'
+        size = 15 if not _is_dev(profile) else 14.5
+        html += (f'<tr><td style="padding:8px 40px 28px"><div style="background:{profile["box_bg"]};'
                  f'border-top:3px solid {accent};padding:20px 24px 12px">\n'
-                 + _label(title, accent) + _list(section, size=15) + '</div></td></tr>\n')
+                 + _label(title, accent, profile=profile) + _list(section, size=size, profile=profile)
+                 + '</div></td></tr>\n')
     return html
 
 
 def render(template_name: str, data: dict) -> str:
     accent = ACCENTS.get(template_name, DEFAULT_ACCENT)
-    template_str = load_template("base")
-    t = Template(template_str)
+    profile = profile_for(template_name)
+    title = data.get("title", "News Digest")
+    date_range = data.get("date_range", str(date.today()))
+    t = Template(load_template("base"))
     return t.safe_substitute(
-        title=data.get("title", "News Digest"),
-        date_range=data.get("date_range", str(date.today())),
-        summary=render_summary(data.get("summary", []), accent),
-        stories=render_stories(data.get("stories", []), accent),
-        extra_sections=render_extra_sections(data, accent),
-        sources_consulted=render_sources_consulted(data.get("sources_consulted", "")),
+        masthead=render_masthead(title, date_range, accent, profile),
+        summary=render_summary(data.get("summary", []), accent, profile),
+        stories=render_stories(data.get("stories", []), accent, profile),
+        extra_sections=render_extra_sections(data, accent, profile),
+        sources_consulted=render_sources_consulted(data.get("sources_consulted", ""), profile),
         accent=accent,
+        page_bg=profile["page_bg"], card_bg=profile["card_bg"], ink=profile["ink"],
+        muted=profile["muted"], footer_rule=profile["footer_rule"],
+        label_font=profile["label_font"], body_font=profile["body_font"],
+        brief_label=profile["brief_label"],
     )
 
 

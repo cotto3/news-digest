@@ -291,9 +291,6 @@ class HeadlineLinkTests(unittest.TestCase):
         self.assertNotIn("<a ", html)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 GOLDEN_DIR = os.path.join(ROOT, "tests", "fixtures", "news_golden")
@@ -314,3 +311,97 @@ class NewsGoldenTests(unittest.TestCase):
                 with open(os.path.join(GOLDEN_DIR, name)) as f:
                     expected = f.read()
                 self.assertEqual(render.render(template, data), expected)
+
+
+class ProfileTests(unittest.TestCase):
+    def test_tech_weeklies_use_dev_profile(self):
+        for name in ("agentic-weekly", "indie-saas-weekly"):
+            self.assertEqual(render.profile_for(name)["name"], "dev")
+
+    def test_other_digests_use_news_profile(self):
+        for name in ("iran-daily", "global-weekly", "nyc-weekly", "daily-brief", "nope"):
+            self.assertEqual(render.profile_for(name)["name"], "news")
+
+    def test_dev_render_uses_sans_and_tldr(self):
+        with open(os.path.join(ROOT, "examples", "agentic-weekly.json")) as f:
+            html = render.render("agentic-weekly", json.load(f))
+        self.assertIn("TL;DR", html)
+        self.assertIn("#ffffff", html)
+        self.assertNotIn("Georgia", html)
+        self.assertIn("Mar 23, 2026", html)
+
+
+class DevTransformTests(unittest.TestCase):
+    DEV = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.DEV = render.PROFILES["dev"]
+
+    def _stories(self, stories):
+        return render.render_stories(stories, accent="#5b3a7a", profile=self.DEV)
+
+    def test_code_chips_escape_content(self):
+        out = render._code_chips("use `a<b>` now")
+        self.assertIn("<code", out)
+        self.assertIn("a&lt;b&gt;", out)
+        self.assertEqual(render._code_chips("no ticks"), "no ticks")
+
+    def test_unpaired_backtick_left_alone(self):
+        self.assertEqual(render._code_chips("it`s"), "it`s")
+
+    def test_format_dates(self):
+        self.assertEqual(render._format_dates("Week of 2026-03-23"), "Week of Mar 23, 2026")
+        self.assertEqual(render._format_dates("2026-13-40"), "2026-13-40")
+
+    def test_try_this_becomes_callout_after_list(self):
+        html = self._stories([{"section": "S", "headline": "H",
+                               "bullets": ["x", "Try this: do y"]}])
+        self.assertIn("Do y", html)
+        self.assertNotIn("<li", html.split("</ul>", 1)[1])
+        self.assertGreater(html.index("Do y"), html.index("</ul>"))
+        self.assertIn("Try this", html.split("</ul>", 1)[1])
+        self.assertNotIn("Try this: do y", html)
+
+    def test_try_this_variants_match(self):
+        for b in ("**Try this:** do y", "try THIS: do y", "Try this — do y"):
+            with self.subTest(b=b):
+                html = self._stories([{"section": "S", "headline": "H", "bullets": ["x", b]}])
+                self.assertGreater(html.index("Do y"), html.index("</ul>"))
+
+    def test_try_this_text_is_capitalised(self):
+        self.assertEqual(render._split_try_this(["Try this: run it"]), ([], ["Run it"]))
+        self.assertEqual(render._split_try_this(["Try this: `npm` it"]), ([], ["`npm` it"]))
+
+    def test_no_try_this_no_callout(self):
+        html = self._stories([{"section": "S", "headline": "H", "bullets": ["x"]}])
+        self.assertNotIn("Try this", html)
+
+    def test_all_try_this_story_has_no_empty_list(self):
+        html = self._stories([{"section": "S", "headline": "H", "bullets": ["Try this: z"]}])
+        self.assertNotIn("<ul", html)
+        self.assertIn("z", html)
+
+    def test_sections_numbered_in_order(self):
+        html = self._stories([
+            {"section": "A", "headline": "1", "bullets": []},
+            {"section": "A", "headline": "2", "bullets": []},
+            {"section": "B", "headline": "3", "bullets": []},
+        ])
+        self.assertIn(">01</span>", html)
+        self.assertIn(">02</span>", html)
+        self.assertNotIn(">03</span>", html)
+
+    def test_linked_headline_has_arrow(self):
+        html = self._stories([{"section": "S", "headline": "H", "url": "https://x.test/a",
+                               "bullets": []}])
+        self.assertIn("&rarr;", html)
+
+    def test_news_keeps_try_this_as_bullet(self):
+        html = render.render_stories([{"section": "S", "headline": "H",
+                                       "bullets": ["Try this: do y"]}])
+        self.assertIn(">Try this: do y</li>", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

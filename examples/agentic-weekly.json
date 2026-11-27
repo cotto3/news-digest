@@ -14,8 +14,10 @@
       "bullets": [
         "Standard stack converging on Cursor for daily IDE work + Claude Code for hard problems (architecture, multi-file refactors, debugging)",
         "Codex CLI gaining traction for cost-sensitive autonomous tasks; uses ~3x fewer tokens but scores lower on SWE-bench (64.7% vs 80.8%)",
-        "Devin shipping PRs autonomously at Goldman Sachs and Nubank; best for well-defined migrations and test writing at $500/month"
-      ]
+        "Devin shipping PRs autonomously at Goldman Sachs and Nubank; best for well-defined migrations and test writing at $500/month",
+        "Try this: run your next refactor with `claude` in one pane and your IDE agent in another, then compare diffs"
+      ],
+      "url": "https://www.pragmaticengineer.com/"
     },
     {
       "section": "Setups",
@@ -24,7 +26,8 @@
         "New IDE from AWS that generates requirements docs, design specs, and task breakdowns before writing code",
         "Powered by Claude Sonnet; limited to 50 interactions/month on free tier",
         "Best suited for teams building complex backend systems where upfront planning pays off"
-      ]
+      ],
+      "url": "https://kiro.dev/"
     },
     {
       "section": "Patterns",
@@ -32,8 +35,10 @@
       "bullets": [
         "Anthropic's 2026 trends report identifies single-to-multi-agent shift as the year's defining pattern",
         "Typical setup: one agent per feature, one for tests, one for review, all coordinated via shared context files",
-        "Task horizons expanding from minutes to days/weeks with agents maintaining coherent state across sessions"
-      ]
+        "Task horizons expanding from minutes to days/weeks with agents maintaining coherent state across sessions",
+        "Try this: split one feature across three agents (code, tests, review) that share a single `AGENTS.md`"
+      ],
+      "url": "https://www.anthropic.com/engineering"
     },
     {
       "section": "Patterns",
@@ -41,8 +46,10 @@
       "bullets": [
         "Martin Fowler published detailed guide on context engineering for coding agents",
         "AGENTS.md files reduce median agent runtime by 29% per Anthropic research",
-        "Key elements: path-based rules, subagent delegation, lifecycle hooks, skill systems"
-      ]
+        "Key elements: path-based rules, subagent delegation, lifecycle hooks, skill systems",
+        "Try this: add path-scoped rules to `CLAUDE.md` for your noisiest directory and time the next run"
+      ],
+      "url": "https://martinfowler.com/"
     },
     {
       "section": "Releases",
@@ -60,13 +67,37 @@
     "Claude Code's roadmap for persistent agent memory across sessions"
   ],
   "sources_consulted": [
-    {"name": "Pragmatic Engineer", "url": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026"},
-    {"name": "Latent Space", "url": "https://www.latent.space/"},
-    {"name": "Anthropic Engineering", "url": "https://www.anthropic.com/engineering"},
-    {"name": "Anthropic Trends Report", "url": "https://resources.anthropic.com/2026-agentic-coding-trends-report"},
-    {"name": "Simon Willison", "url": "https://simonwillison.net/"},
-    {"name": "Martin Fowler", "url": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html"},
-    {"name": "Kiro", "url": "https://kiro.dev/"},
-    {"name": "GitHub (Codex)", "url": "https://github.com/openai/codex"}
+    {
+      "name": "Pragmatic Engineer",
+      "url": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026"
+    },
+    {
+      "name": "Latent Space",
+      "url": "https://www.latent.space/"
+    },
+    {
+      "name": "Anthropic Engineering",
+      "url": "https://www.anthropic.com/engineering"
+    },
+    {
+      "name": "Anthropic Trends Report",
+      "url": "https://resources.anthropic.com/2026-agentic-coding-trends-report"
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/"
+    },
+    {
+      "name": "Martin Fowler",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html"
+    },
+    {
+      "name": "Kiro",
+      "url": "https://kiro.dev/"
+    },
+    {
+      "name": "GitHub (Codex)",
+      "url": "https://github.com/openai/codex"
+    }
   ]
 }
