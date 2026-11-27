@@ -293,3 +293,24 @@ class HeadlineLinkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+GOLDEN_DIR = os.path.join(ROOT, "tests", "fixtures", "news_golden")
+
+
+class NewsGoldenTests(unittest.TestCase):
+    """News digests must render byte-for-byte as they did before style profiles."""
+
+    def test_news_digests_match_golden_renders(self):
+        names = sorted(f for f in os.listdir(GOLDEN_DIR) if f.endswith(".html"))
+        self.assertTrue(names)
+        for name in names:
+            source, template = name[:-5].split("--")
+            data_dir = "tests/fixtures" if source == "news_sample" else "examples"
+            with self.subTest(name=name):
+                with open(os.path.join(ROOT, data_dir, f"{source}.json")) as f:
+                    data = json.load(f)
+                with open(os.path.join(GOLDEN_DIR, name)) as f:
+                    expected = f.read()
+                self.assertEqual(render.render(template, data), expected)

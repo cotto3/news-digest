@@ -1,0 +1,48 @@
+{
+  "title": "Fixture Digest",
+  "date_range": "Week of 2026-11-23",
+  "subject": "s",
+  "summary": [
+    "One `code` item",
+    "Two & three"
+  ],
+  "stories": [
+    {
+      "section": "Alpha",
+      "headline": "Linked",
+      "url": "https://example.com/a?b=1&c=2",
+      "bullets": [
+        "a",
+        "Try this: keep as bullet in news"
+      ],
+      "framing_watch": "Outlet A vs B"
+    },
+    {
+      "section": "Alpha",
+      "headline": "Unlinked",
+      "bullets": [
+        "b"
+      ]
+    },
+    {
+      "section": "Beta",
+      "headline": "Third",
+      "bullets": [
+        "c"
+      ]
+    }
+  ],
+  "this_week": [
+    "Event"
+  ],
+  "what_to_watch": [
+    "Thing"
+  ],
+  "sources_consulted": [
+    {
+      "name": "A",
+      "url": "https://a.test"
+    },
+    "plain"
+  ]
+}
