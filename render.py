@@ -2,6 +2,7 @@
 """Render a news digest from JSON data + HTML template, then send via Resend."""
 
 import argparse
+import html as htmllib
 import json
 import os
 import subprocess
@@ -58,8 +59,13 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
         else:
             html += f'<div style="margin:6px 0 24px;width:48px;border-top:1px solid {RULE};font-size:0;line-height:0">&nbsp;</div>\n'
 
+        headline = story["headline"]
+        url = story.get("url")
+        if isinstance(url, str) and url.startswith(("http://", "https://")):
+            headline = (f'<a href="{htmllib.escape(url, quote=True)}" '
+                        f'style="color:{INK};text-decoration:none">{headline}</a>')
         html += (f'<h2 style="margin:0 0 12px;font-family:{SERIF};font-size:21px;line-height:1.3;'
-                 f'font-weight:700;color:{INK}">{story["headline"]}</h2>\n')
+                 f'font-weight:700;color:{INK}">{headline}</h2>\n')
         html += _list(story.get("bullets", []))
 
         framing = story.get("framing_watch")

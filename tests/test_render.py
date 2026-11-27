@@ -262,3 +262,21 @@ class MainCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeadlineLinkTests(unittest.TestCase):
+    def _story(self, **kw):
+        return {"section": "S", "headline": "H", "bullets": [], **kw}
+
+    def test_url_wraps_headline_in_escaped_link(self):
+        html = render.render_stories([self._story(url="https://x.test/a?b=1&c=2")])
+        self.assertIn('href="https://x.test/a?b=1&amp;c=2"', html)
+        self.assertIn(">H</a>", html)
+
+    def test_no_url_keeps_plain_headline(self):
+        html = render.render_stories([self._story()])
+        self.assertNotIn("<a ", html)
+
+    def test_non_http_url_is_ignored(self):
+        html = render.render_stories([self._story(url="javascript:alert(1)")])
+        self.assertNotIn("<a ", html)
