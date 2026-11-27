@@ -282,6 +282,10 @@ class HeadlineLinkTests(unittest.TestCase):
         html = render.render_stories([self._story(url="https://")])
         self.assertNotIn("<a ", html)
 
+    def test_malformed_url_is_ignored_not_raised(self):
+        html = render.render_stories([self._story(url="https://[bad")])
+        self.assertNotIn("<a ", html)
+
     def test_non_http_url_is_ignored(self):
         html = render.render_stories([self._story(url="javascript:alert(1)")])
         self.assertNotIn("<a ", html)

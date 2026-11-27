@@ -55,7 +55,10 @@ def _linkable(url) -> bool:
         url.encode("utf-8")
     except UnicodeEncodeError:  # lone surrogate from model-written JSON
         return False
-    return bool(urlsplit(url).hostname)
+    try:
+        return bool(urlsplit(url).hostname)
+    except ValueError:  # e.g. unbalanced IPv6 brackets
+        return False
 
 
 def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
