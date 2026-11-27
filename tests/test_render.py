@@ -412,5 +412,57 @@ class DevTransformTests(unittest.TestCase):
         self.assertIn(">Try this: do y</li>", html)
 
 
+
+class EscapingTests(unittest.TestCase):
+    """Model-written text comes from web content; it must never render as raw HTML."""
+
+    EVIL = '<a href="https://evil.test">x</a>'
+
+    def _data(self):
+        e = self.EVIL
+        return {
+            "title": e, "date_range": e, "summary": [e],
+            "stories": [{"section": e, "headline": e, "bullets": [e, "Try this: " + e],
+                         "framing_watch": e}],
+            "this_week": [e], "what_to_watch": [e],
+            "sources_consulted": [{"name": e, "url": "https://ok.test/a"}],
+        }
+
+    def test_no_raw_injected_markup_in_either_profile(self):
+        for template in ("global-weekly", "agentic-weekly", "nyc-weekly"):
+            with self.subTest(template=template):
+                html = render.render(template, self._data())
+                self.assertNotIn("evil.test\">", html)
+                self.assertNotIn('<a href="https://evil.test"', html)
+                self.assertIn("&lt;a href=", html)
+
+    def test_source_url_must_be_linkable(self):
+        for url in ("javascript:alert(1)", "https://", "not a url"):
+            with self.subTest(url=url):
+                html = render.render_sources_consulted([{"name": "N", "url": url}])
+                self.assertNotIn("<a ", html)
+                self.assertIn(">N</span>", html)
+
+    def test_source_url_quote_is_escaped(self):
+        html = render.render_sources_consulted(
+            [{"name": "N", "url": 'https://x.test/"onmouseover="y'}])
+        self.assertNotIn('"onmouseover', html)
+        self.assertIn("&quot;onmouseover", html)
+
+    def test_legacy_string_sources_are_escaped(self):
+        self.assertEqual(render.render_sources_consulted("A <b> B"), "A &lt;b&gt; B")
+
+    def test_code_chip_escaped_once(self):
+        out = render._code_chips("x & `<y>` z")
+        self.assertIn("x &amp; <code", out)
+        self.assertIn(">&lt;y&gt;</code>", out)
+        self.assertNotIn("&amp;lt;", out)
+
+    def test_ampersand_in_news_bullet_escaped(self):
+        html = render.render_stories([{"section": "S", "headline": "A & B", "bullets": ["c & d"]}])
+        self.assertIn("A &amp; B", html)
+        self.assertIn("c &amp; d", html)
+
+
 if __name__ == "__main__":
     unittest.main()

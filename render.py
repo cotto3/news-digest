@@ -63,6 +63,11 @@ def load_template(template_name: str) -> str:
         return f.read()
 
 
+def _esc(text) -> str:
+    """Escape model-written text. It comes from web content, so it is never trusted as HTML."""
+    return htmllib.escape(text if isinstance(text, str) else str(text), quote=False)
+
+
 def _is_dev(profile) -> bool:
     return profile["name"] == "dev"
 
@@ -71,14 +76,12 @@ _CODE_RE = re.compile(r"`([^`\n]+)`")
 
 
 def _code_chips(text: str) -> str:
-    """Turn `backtick` spans into inline monospace chips (dev profile only)."""
-    if not isinstance(text, str):
-        return text
+    """Escape text, then turn `backtick` spans into monospace chips (dev profile only)."""
     return _CODE_RE.sub(
         lambda m: (f'<code style="font-family:{MONO};font-size:0.88em;background:#f4f4f5;'
                    f'border:1px solid #e4e4e7;border-radius:4px;padding:1px 5px;color:#18181b">'
-                   f'{htmllib.escape(m.group(1), quote=False)}</code>'),
-        text)
+                   f'{m.group(1)}</code>'),
+        _esc(text))
 
 
 _DATE_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
@@ -128,8 +131,7 @@ def _label(text, accent, margin="0 0 12px", profile=NEWS):
 
 
 def _list(items, size=16, profile=NEWS):
-    if _is_dev(profile):
-        items = [_code_chips(i) for i in items]
+    items = [_code_chips(i) if _is_dev(profile) else _esc(i) for i in items]
     html = (f'<ul style="margin:0;padding-left:20px;font-family:{profile["body_font"]};'
             f'color:{profile["body"]}">\n')
     for item in items:
@@ -177,7 +179,7 @@ def _render_story_dev(story, accent, profile, number):
         html += (f'<p style="margin:36px 0 18px;padding:0 0 10px;border-bottom:1px solid {profile["rule"]};'
                  f'font-family:{profile["label_font"]};font-size:13px;font-weight:700;letter-spacing:0.3px;'
                  f'color:{profile["ink"]}"><span style="font-family:{MONO};font-weight:600;color:{accent};'
-                 f'margin-right:10px">{number:02d}</span>{story.get("section", "")}</p>\n')
+                 f'margin-right:10px">{number:02d}</span>{_esc(story.get("section", ""))}</p>\n')
     else:
         html += '<div style="height:14px;font-size:0;line-height:0">&nbsp;</div>\n'
 
@@ -229,11 +231,11 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT, profile=NEWS) -> 
         if new_section:
             html += (f'<p style="margin:36px 0 22px;padding:0 0 8px;border-bottom:1px solid {RULE};'
                      f'font-family:{SANS};font-size:11px;font-weight:700;letter-spacing:2px;'
-                     f'text-transform:uppercase;color:{accent}">{section}</p>\n')
+                     f'text-transform:uppercase;color:{accent}">{_esc(section)}</p>\n')
         else:
             html += f'<div style="margin:6px 0 24px;width:48px;border-top:1px solid {RULE};font-size:0;line-height:0">&nbsp;</div>\n'
 
-        headline = story["headline"]
+        headline = _esc(story["headline"])
         url = story.get("url")
         if _linkable(url):
             headline = (f'<a href="{htmllib.escape(url, quote=True)}" '
@@ -248,7 +250,7 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT, profile=NEWS) -> 
                      f'<span style="font-family:{SANS};font-size:10px;font-weight:700;letter-spacing:1.5px;'
                      f'text-transform:uppercase;color:{accent}">Framing Watch</span><br>'
                      f'<span style="font-family:{SERIF};font-size:14.5px;font-style:italic;line-height:1.55;'
-                     f'color:{MUTED}">{framing}</span></div>\n')
+                     f'color:{MUTED}">{_esc(framing)}</span></div>\n')
 
         html += '<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>\n'
 
@@ -267,17 +269,20 @@ def render_sources_consulted(sources, profile=NEWS) -> str:
         try:
             sources = json.loads(sources)
         except (json.JSONDecodeError, ValueError):
-            return sources
+            return _esc(sources)
     if not sources:
         return ""
     muted, rule = profile["muted"], profile["rule"]
     parts = []
     for s in sources:
         if isinstance(s, dict) and "name" in s and "url" in s:
-            parts.append(f'<a href="{s["url"]}" style="color:{muted};text-decoration:underline;'
-                         f'text-decoration-color:{rule}">{s["name"]}</a>')
+            if _linkable(s["url"]):
+                parts.append(f'<a href="{htmllib.escape(s["url"], quote=True)}" style="color:{muted};'
+                             f'text-decoration:underline;text-decoration-color:{rule}">{_esc(s["name"])}</a>')
+            else:
+                parts.append(f'<span style="color:{muted}">{_esc(s["name"])}</span>')
         elif isinstance(s, str):
-            parts.append(f'<span style="color:{muted}">{s}</span>')
+            parts.append(f'<span style="color:{muted}">{_esc(s)}</span>')
     return " &middot; ".join(parts)
 
 
@@ -303,8 +308,8 @@ def render_extra_sections(data: dict, accent=DEFAULT_ACCENT, profile=NEWS) -> st
 def render(template_name: str, data: dict) -> str:
     accent = ACCENTS.get(template_name, DEFAULT_ACCENT)
     profile = profile_for(template_name)
-    title = data.get("title", "News Digest")
-    date_range = data.get("date_range", str(date.today()))
+    title = _esc(data.get("title", "News Digest"))
+    date_range = _esc(data.get("date_range", str(date.today())))
     t = Template(load_template("base"))
     return t.safe_substitute(
         masthead=render_masthead(title, date_range, accent, profile),
