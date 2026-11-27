@@ -107,6 +107,11 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(e["stories"][0]["url"], "https://x.test/a%E2%80%A8b")
         self.assertEqual(e["stories"][1]["url"], "")
 
+    def test_lone_surrogate_does_not_block_recording(self):
+        data = json.loads('{"date_range": "W", "stories": [{"headline": "bad \\ud800 h"}]}')
+        ledger.add(self.path, "agentic-weekly", data, "d")
+        self.assertEqual(len(ledger.load(self.path)), 1)
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):

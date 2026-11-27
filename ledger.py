@@ -66,7 +66,7 @@ def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), suffix=".tmp")
     try:
         with os.fdopen(fd, "w") as f:
-            json.dump(entries, f, indent=2, ensure_ascii=False)
+            json.dump(entries, f, indent=2)  # ASCII-escaped: survives lone surrogates
             f.write("\n")
         os.replace(tmp, path)
     except BaseException:
