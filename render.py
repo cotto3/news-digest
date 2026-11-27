@@ -9,6 +9,7 @@ import subprocess
 import sys
 from datetime import date
 from string import Template
+from urllib.parse import urlsplit
 
 INK, BODY, MUTED, RULE = "#1c1a17", "#33302b", "#7a7368", "#ddd5c7"
 SERIF = "Georgia,'Times New Roman',serif"
@@ -54,7 +55,7 @@ def _linkable(url) -> bool:
         url.encode("utf-8")
     except UnicodeEncodeError:  # lone surrogate from model-written JSON
         return False
-    return True
+    return bool(urlsplit(url).hostname)
 
 
 def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
