@@ -57,6 +57,20 @@ class LedgerTests(unittest.TestCase):
         got = ledger.recent(ledger.load(self.path), "agentic-weekly", 2)
         self.assertEqual([e["week"] for e in got], ["W2", "W3"])
 
+    def test_missing_week_falls_back_to_sent_date_and_never_collides(self):
+        ledger.add(self.path, "agentic-weekly", {"stories": [{"headline": "a"}]}, "2026-11-01")
+        ledger.add(self.path, "agentic-weekly", {"date_range": "  ", "stories": [{"headline": "b"}]}, "2026-11-08")
+        weeks = [e["week"] for e in ledger.load(self.path)]
+        self.assertEqual(weeks, ["sent 2026-11-01", "sent 2026-11-08"])
+
+    def test_recent_with_zero_limit_is_empty(self):
+        ledger.add(self.path, "agentic-weekly", digest("W1", ("a", None)), "d")
+        self.assertEqual(ledger.recent(ledger.load(self.path), "agentic-weekly", 0), [])
+
+    def test_recent_rejects_negative_limit(self):
+        with self.assertRaises(ValueError):
+            ledger.recent([], "agentic-weekly", -1)
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):

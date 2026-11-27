@@ -21,7 +21,9 @@ def load(path: str) -> list[dict]:
 
 
 def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
-    week = data.get("date_range", "")
+    # A blank week would make unrelated issues share one key and overwrite
+    # each other, so fall back to the send date.
+    week = str(data.get("date_range") or "").strip() or f"sent {sent_on}"
     entry = {
         "digest": digest,
         "week": week,
@@ -38,6 +40,10 @@ def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
 
 
 def recent(entries: list[dict], digest: str, limit: int) -> list[dict]:
+    if limit < 0:
+        raise ValueError("limit must be >= 0")
+    if limit == 0:
+        return []
     return [e for e in entries if e.get("digest") == digest][-limit:]
 
 
