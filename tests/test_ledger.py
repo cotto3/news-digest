@@ -113,6 +113,11 @@ class LedgerTests(unittest.TestCase):
         entry["stories"][0]["headline"].encode("utf-8")  # must not raise
         self.assertEqual(len(ledger.load(self.path)), 1)
 
+    def test_invisible_unicode_in_url_is_encoded(self):
+        e = ledger.add(self.path, "agentic-weekly", {"date_range": "W", "stories": [
+            {"headline": "h", "url": "https://x.test/a\u200bb\u202ec\x85"}]}, "d")
+        self.assertEqual(e["stories"][0]["url"], "https://x.test/a%E2%80%8Bb%E2%80%AEc%C2%85")
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):

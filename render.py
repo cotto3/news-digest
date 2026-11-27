@@ -46,6 +46,17 @@ def _list(items, size=16):
     return html + "</ul>\n"
 
 
+def _linkable(url) -> bool:
+    """Only well-formed http(s) URLs that encode as UTF-8 become links."""
+    if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+        return False
+    try:
+        url.encode("utf-8")
+    except UnicodeEncodeError:  # lone surrogate from model-written JSON
+        return False
+    return True
+
+
 def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
     html = ""
     current_section = None
@@ -61,7 +72,7 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT) -> str:
 
         headline = story["headline"]
         url = story.get("url")
-        if isinstance(url, str) and url.startswith(("http://", "https://")):
+        if _linkable(url):
             headline = (f'<a href="{htmllib.escape(url, quote=True)}" '
                         f'style="color:{INK};text-decoration:none">{headline}</a>')
         html += (f'<h2 style="margin:0 0 12px;font-family:{SERIF};font-size:21px;line-height:1.3;'

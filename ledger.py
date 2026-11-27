@@ -43,9 +43,9 @@ def _clean_url(url) -> str:
         if any("\ud800" <= c <= "\udfff" for c in url):
             return ""
         # Percent-encode anything that could break the one-line, pipe-delimited
-        # output (incl. Unicode line separators); otherwise keep the URL intact
+        # output: everything but printable ASCII (and `|`) is encoded. Otherwise keep the URL intact
         # so it still matches the source. Oversized URLs are dropped, never cut.
-        url = re.sub(r"[\x00-\x20\x7f|]|\s",
+        url = re.sub(r"[^\x21-\x7e]|\|",
                      lambda m: quote(m.group(), safe=""), url)
         return url if len(url) <= MAX_URL else ""
     return ""
