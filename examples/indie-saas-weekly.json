@@ -16,8 +16,7 @@
         "Founders using Claude Code + Cursor combo: Cursor for daily edits, Claude Code for architecture and multi-file scaffolding",
         "Bolt.new and Lovable gaining traction for generating full-stack prototypes from prompts in under an hour",
         "Try this: write a one-page spec before prompting and keep it in `docs/spec.md` so every agent run starts from it"
-      ],
-      "url": "https://www.indiehackers.com/"
+      ]
     },
     {
       "section": "Factory Flows",
@@ -36,8 +35,7 @@
         "Reached 250K users before Wix acquired it for $80M cash",
         "No funding, no team, no traditional marketing; product-led growth only",
         "Try this: ship a waitlist page this week and measure signups before writing product code"
-      ],
-      "url": "https://www.producthunt.com/"
+      ]
     },
     {
       "section": "Launches",
@@ -55,7 +53,8 @@
         "Next.js + Tailwind on Vercel, Supabase or Neon for DB, Clerk or NextAuth for auth, Stripe for payments",
         "Full solopreneur stack runs $3K-$12K/year (95-98% cost reduction vs hiring)",
         "Boilerplate starters (ShipFast, Supastarter) + AI customization becoming the fastest path to market"
-      ]
+      ],
+      "url": "https://www.tldl.io/resources/indie-hacker-saas-stack-2026"
     }
   ],
   "what_to_watch": [

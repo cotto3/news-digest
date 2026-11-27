@@ -102,7 +102,12 @@ def _tint(hex_colour: str, alpha: float = 0.07) -> str:
     return f"#{mix(r):02x}{mix(g):02x}{mix(b):02x}"
 
 
-_TRY_RE = re.compile(r"^\s*\**\s*try this\s*\**\s*[:—–-]\s*\**\s*", re.IGNORECASE)
+# Strip only the label and a paired **bold** wrapper; the tip itself stays
+# verbatim so commands and globs ("npm test", "*.md") survive.
+_TRY_RE = re.compile(
+    r"^\s*(?:\*\*try this\s*[:—–-]\s*\*\*|\*\*try this\*\*\s*[:—–-]"
+    r"|try this\s*[:—–-])\s*",
+    re.IGNORECASE)
 
 
 def _split_try_this(bullets):
@@ -111,8 +116,7 @@ def _split_try_this(bullets):
     for b in bullets:
         m = _TRY_RE.match(b) if isinstance(b, str) else None
         if m:
-            tip = b[m.end():]
-            tips.append(tip[:1].upper() + tip[1:])
+            tips.append(b[m.end():])
         else:
             others.append(b)
     return others, tips

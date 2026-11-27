@@ -357,9 +357,9 @@ class DevTransformTests(unittest.TestCase):
     def test_try_this_becomes_callout_after_list(self):
         html = self._stories([{"section": "S", "headline": "H",
                                "bullets": ["x", "Try this: do y"]}])
-        self.assertIn("Do y", html)
+        self.assertIn("do y", html)
         self.assertNotIn("<li", html.split("</ul>", 1)[1])
-        self.assertGreater(html.index("Do y"), html.index("</ul>"))
+        self.assertGreater(html.index("do y"), html.index("</ul>"))
         self.assertIn("Try this", html.split("</ul>", 1)[1])
         self.assertNotIn("Try this: do y", html)
 
@@ -367,11 +367,20 @@ class DevTransformTests(unittest.TestCase):
         for b in ("**Try this:** do y", "try THIS: do y", "Try this — do y"):
             with self.subTest(b=b):
                 html = self._stories([{"section": "S", "headline": "H", "bullets": ["x", b]}])
-                self.assertGreater(html.index("Do y"), html.index("</ul>"))
+                self.assertGreater(html.index("do y"), html.index("</ul>"))
 
-    def test_try_this_text_is_capitalised(self):
-        self.assertEqual(render._split_try_this(["Try this: run it"]), ([], ["Run it"]))
-        self.assertEqual(render._split_try_this(["Try this: `npm` it"]), ([], ["`npm` it"]))
+    def test_try_this_text_is_kept_verbatim(self):
+        # Review finding: commands and globs must reach readers exactly as written.
+        for bullet, tip in [("Try this: npm test", "npm test"),
+                            ("Try this: *.md first", "*.md first"),
+                            ("Try this: **/*.md", "**/*.md"),
+                            ("**Try this:** run it", "run it"),
+                            ("**Try this**: run it", "run it")]:
+            with self.subTest(bullet=bullet):
+                self.assertEqual(render._split_try_this([bullet]), ([], [tip]))
+
+    def test_try_this_needs_a_separator(self):
+        self.assertEqual(render._split_try_this(["Try this out"]), (["Try this out"], []))
 
     def test_no_try_this_no_callout(self):
         html = self._stories([{"section": "S", "headline": "H", "bullets": ["x"]}])

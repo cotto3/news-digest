@@ -17,7 +17,7 @@
         "Devin shipping PRs autonomously at Goldman Sachs and Nubank; best for well-defined migrations and test writing at $500/month",
         "Try this: run your next refactor with `claude` in one pane and your IDE agent in another, then compare diffs"
       ],
-      "url": "https://www.pragmaticengineer.com/"
+      "url": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026"
     },
     {
       "section": "Setups",
@@ -38,7 +38,7 @@
         "Task horizons expanding from minutes to days/weeks with agents maintaining coherent state across sessions",
         "Try this: split one feature across three agents (code, tests, review) that share a single `AGENTS.md`"
       ],
-      "url": "https://www.anthropic.com/engineering"
+      "url": "https://resources.anthropic.com/2026-agentic-coding-trends-report"
     },
     {
       "section": "Patterns",
@@ -49,7 +49,7 @@
         "Key elements: path-based rules, subagent delegation, lifecycle hooks, skill systems",
         "Try this: add path-scoped rules to `CLAUDE.md` for your noisiest directory and time the next run"
       ],
-      "url": "https://martinfowler.com/"
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html"
     },
     {
       "section": "Releases",
