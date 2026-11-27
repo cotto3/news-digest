@@ -33,7 +33,7 @@ Scheduled trigger (Anthropic cloud)
 ## Key Files
 
 - `render.py` — CLI that loads a template, renders JSON data into HTML, and optionally sends via Resend. Flags: `--template`, `--data`, `--send`, `--output`.
-- `templates/base.html` — the single email template (Python `string.Template`, `$variable` substitution). Every digest renders through it; per-digest accent colours live in `ACCENTS` in `render.py`. Add a digest by adding an `ACCENTS` entry, not a template file.
+- `templates/base.html` — the single email template (Python `string.Template`, `$variable` substitution). Every digest renders through it; per-digest accent colours live in `ACCENTS` in `render.py`. Add a digest by adding an `ACCENTS` entry, not a template file. `STYLES` maps a digest to a style profile in `PROFILES`: `dev` (sans, numbered sections, `backtick` code chips, a callout for any bullet starting `Try this:`) for Agentic and Indie; everything else gets `news`. News output is golden-tested byte for byte (`tests/fixtures/news_golden/`). Regenerate those files only when a news change is intended.
 - `examples/*.json` — Sample JSON data files showing the expected schema.
 
 ## JSON Data Schema

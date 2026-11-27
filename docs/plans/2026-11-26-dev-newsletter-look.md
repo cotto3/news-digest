@@ -28,7 +28,7 @@ lives in `tests/fixtures/`, others in `examples/`.
 
 ### Task 2: Profiles and template variables
 
-**Status:** pending
+**Status:** completed
 
 **Files:** Modify `render.py`, `templates/base.html`; Test `tests/test_render.py`
 
@@ -55,7 +55,7 @@ lives in `tests/fixtures/`, others in `examples/`.
 
 ### Task 3: Dev transforms
 
-**Status:** pending
+**Status:** completed
 
 **Files:** Modify `render.py`; Test `tests/test_render.py`
 
@@ -81,7 +81,7 @@ headlines and watch items for dev only.
 
 ### Task 4: Visual check and docs
 
-**Status:** pending
+**Status:** completed
 
 - Render both dev examples, screenshot with `playwright-cli`, compare with the before shots.
 - Update `CLAUDE.md` Key Files: profiles live in `STYLES`/`PROFILES`; agents may use backticks.
