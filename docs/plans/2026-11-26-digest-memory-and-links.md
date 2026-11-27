@@ -12,7 +12,7 @@
 
 ### Task 1: Linked headlines
 
-**Status:** pending
+**Status:** complete
 
 **Files:**
 - Modify: `render.py` (`render_stories`)
@@ -46,7 +46,7 @@ class TestHeadlineLink(unittest.TestCase):
 
 ### Task 2: Coverage ledger
 
-**Status:** pending
+**Status:** complete
 
 **Files:**
 - Create: `ledger.py`
