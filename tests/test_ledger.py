@@ -109,7 +109,8 @@ class LedgerTests(unittest.TestCase):
 
     def test_lone_surrogate_does_not_block_recording(self):
         data = json.loads('{"date_range": "W", "stories": [{"headline": "bad \\ud800 h"}]}')
-        ledger.add(self.path, "agentic-weekly", data, "d")
+        entry = ledger.add(self.path, "agentic-weekly", data, "d")
+        entry["stories"][0]["headline"].encode("utf-8")  # must not raise
         self.assertEqual(len(ledger.load(self.path)), 1)
 
 

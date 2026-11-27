@@ -33,12 +33,15 @@ def _clean(text) -> str:
     `recent` output is fed back into the next agent's context, so a headline
     must not be able to forge extra ledger lines or fields.
     """
-    text = re.sub(r"[\x00-\x1f\x7f\s]+", " ", str(text or "")).replace("|", "/").strip()
+    text = str(text or "").encode("utf-8", "replace").decode("utf-8")  # drop lone surrogates
+    text = re.sub(r"[\x00-\x1f\x7f\s]+", " ", text).replace("|", "/").strip()
     return text[:MAX_HEADLINE]
 
 
 def _clean_url(url) -> str:
     if isinstance(url, str) and url.startswith(("http://", "https://")):
+        if any("\ud800" <= c <= "\udfff" for c in url):
+            return ""
         # Percent-encode anything that could break the one-line, pipe-delimited
         # output (incl. Unicode line separators); otherwise keep the URL intact
         # so it still matches the source. Oversized URLs are dropped, never cut.
@@ -66,7 +69,7 @@ def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), suffix=".tmp")
     try:
         with os.fdopen(fd, "w") as f:
-            json.dump(entries, f, indent=2)  # ASCII-escaped: survives lone surrogates
+            json.dump(entries, f, indent=2, ensure_ascii=False)
             f.write("\n")
         os.replace(tmp, path)
     except BaseException:
