@@ -19,7 +19,7 @@ from datetime import date
 def load(path: str) -> list[dict]:
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return []
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -69,7 +69,7 @@ def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), suffix=".tmp")
     try:
         with os.fdopen(fd, "w") as f:
-            json.dump(entries, f, indent=2, ensure_ascii=False)
+            json.dump(entries, f, indent=2)  # ASCII-escaped: locale- and surrogate-proof
             f.write("\n")
         os.replace(tmp, path)
     except BaseException:
