@@ -99,6 +99,14 @@ class LedgerTests(unittest.TestCase):
         self.assertTrue(got.startswith("https://x.test/a?q=1&"))
         self.assertTrue(got.endswith("z=a%7Cb%20c"))
 
+    def test_unicode_line_separators_encoded_and_oversized_url_dropped(self):
+        e = ledger.add(self.path, "agentic-weekly", {"date_range": "W", "stories": [
+            {"headline": "h", "url": "https://x.test/a\u2028b"},
+            {"headline": "h2", "url": "https://x.test/" + "a" * 3000},
+        ]}, "d")
+        self.assertEqual(e["stories"][0]["url"], "https://x.test/a%E2%80%A8b")
+        self.assertEqual(e["stories"][1]["url"], "")
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):

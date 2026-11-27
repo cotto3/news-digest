@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import tempfile
+from urllib.parse import quote
 from datetime import date
 
 
@@ -39,9 +40,11 @@ def _clean(text) -> str:
 def _clean_url(url) -> str:
     if isinstance(url, str) and url.startswith(("http://", "https://")):
         # Percent-encode anything that could break the one-line, pipe-delimited
-        # output; keep the URL otherwise intact so it still matches the source.
-        url = re.sub(r"[\x00-\x20\x7f|]", lambda m: f"%{ord(m.group()):02X}", url)
-        return url[:MAX_URL]
+        # output (incl. Unicode line separators); otherwise keep the URL intact
+        # so it still matches the source. Oversized URLs are dropped, never cut.
+        url = re.sub(r"[\x00-\x20\x7f|]|\s",
+                     lambda m: quote(m.group(), safe=""), url)
+        return url if len(url) <= MAX_URL else ""
     return ""
 
 
