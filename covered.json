@@ -1,0 +1,450 @@
+[
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-08-23",
+    "sent": "2026-08-30",
+    "stories": [
+      {
+        "headline": "The three-tool stack is now the norm, and code review just flipped from a chore to the main job",
+        "url": ""
+      },
+      {
+        "headline": "Git worktrees + spec-scoped tasks is now the default shape for multi-agent coding",
+        "url": ""
+      },
+      {
+        "headline": "Agent interoperability standards are consolidating around a small set of winners",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-08-30",
+    "sent": "2026-09-06",
+    "stories": [
+      {
+        "headline": "The winning setup isn't one tool -- it's a three-tool stack with per-task model routing",
+        "url": ""
+      },
+      {
+        "headline": "Context engineering has a production tooling problem, and this week both sides moved",
+        "url": ""
+      },
+      {
+        "headline": "Claude Code's early-September run: managed MCP, unattended-host permissions, and a 1M-context model",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-09-06",
+    "sent": "2026-09-13",
+    "stories": [
+      {
+        "headline": "Model routing, not tool picking, is the actual skill now",
+        "url": ""
+      },
+      {
+        "headline": "Context engineering got its first real benchmark numbers",
+        "url": ""
+      },
+      {
+        "headline": "Claude Code widens its lead as a multi-model router, not a single model",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-09-13",
+    "sent": "2026-09-20",
+    "stories": [
+      {
+        "headline": "AGENTS.md lands in Claude Code -- one context file, multiple agents",
+        "url": ""
+      },
+      {
+        "headline": "Multi-agent coding converges on: one orchestrator, isolated workers, independent verifier",
+        "url": ""
+      },
+      {
+        "headline": "Claude Code retakes #1 on Terminal-Bench 4.0 with Fable 5.1",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-09-20",
+    "sent": "2026-09-27",
+    "stories": [
+      {
+        "headline": "The stack is now three tools, not one",
+        "url": ""
+      },
+      {
+        "headline": "Opus 5.5 and GPT-6 Sol/Luna landed the same afternoon",
+        "url": ""
+      },
+      {
+        "headline": "Agents that keep a skill library are having a moment",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-09-27",
+    "sent": "2026-10-04",
+    "stories": [
+      {
+        "headline": "Disposable single-purpose tools built in one Opus 5.5 session",
+        "url": ""
+      },
+      {
+        "headline": "Skill libraries: several papers converge on structured, reusable agent experience",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-10-04",
+    "sent": "2026-10-11",
+    "stories": [
+      {
+        "headline": "Fan-out is cheap to launch, expensive to justify",
+        "url": ""
+      },
+      {
+        "headline": "Agents wired into observability and voice",
+        "url": ""
+      },
+      {
+        "headline": "Decision-model APIs and cloud-hosted agent runtimes",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-10-11",
+    "sent": "2026-10-18",
+    "stories": [
+      {
+        "headline": "Anthropic built Scion because agents, not humans, are now its source-control clients",
+        "url": ""
+      },
+      {
+        "headline": "Hooks as guardrails: make the agent unable to ignore your conventions",
+        "url": ""
+      },
+      {
+        "headline": "Gemini 4 Argon lands in the tooling ecosystem",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-10-18",
+    "sent": "2026-10-25",
+    "stories": [
+      {
+        "headline": "Claude Mods: build the harness's human-facing side yourself",
+        "url": ""
+      },
+      {
+        "headline": "Two tools, split by layer, beats one 'best' agent",
+        "url": ""
+      },
+      {
+        "headline": "Script-driven subagent orchestration keeps intermediate results out of context",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-10-25",
+    "sent": "2026-11-01",
+    "stories": [
+      {
+        "headline": "Spawn ships agent-written code to production every hour",
+        "url": ""
+      },
+      {
+        "headline": "Amazon: no AI benefit? Write down why",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-11-08",
+    "sent": "2026-11-15",
+    "stories": [
+      {
+        "headline": "AWS's agent-built emulator is the clearest factory blueprint yet: humans own the gates, not the code",
+        "url": ""
+      },
+      {
+        "headline": "Claude Fable 5.2 becomes the Claude Code default, and one prompt line changes how it treats your code",
+        "url": ""
+      },
+      {
+        "headline": "Willison's setup: the agent-opened PR is the unit of work, with a human-written opener on top",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of 2026-11-15",
+    "sent": "2026-11-22",
+    "stories": [
+      {
+        "headline": "GPT-6.2 Astra and Sol: use Sol for subagents, don't switch your primary agent yet",
+        "url": ""
+      },
+      {
+        "headline": "External sandboxes: keep the agent outside and put the blast radius in a VM",
+        "url": ""
+      },
+      {
+        "headline": "Expert-steered agents with public build logs are producing serious software",
+        "url": ""
+      },
+      {
+        "headline": "curl's maintainer on agent rewrites: translation is cheap, maintenance isn't",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-08-16",
+    "sent": "2026-08-23",
+    "stories": [
+      {
+        "headline": "Can you trust what the agent built? Indie Hackers' loudest debate this week",
+        "url": ""
+      },
+      {
+        "headline": "Hostinger merges its AI app builder and website builder into one agentic product",
+        "url": ""
+      },
+      {
+        "headline": "The $3K-12K/year solo stack is now the floor, not the ambition",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-08-23",
+    "sent": "2026-08-30",
+    "stories": [
+      {
+        "headline": "129 pull requests in 7 days: what an agent-driven sprint actually looks like",
+        "url": ""
+      },
+      {
+        "headline": "This week's launches, and a cautionary tale about building on someone else's platform",
+        "url": ""
+      },
+      {
+        "headline": "Running the whole company on agents, not just the codebase",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-08-30",
+    "sent": "2026-09-06",
+    "stories": [
+      {
+        "headline": "A $300/mo side project hit $17k/mo after one Gemini 2.5 Pro vibecode session",
+        "url": ""
+      },
+      {
+        "headline": "Vercel and Astro replaced open-source PR review with an agent assembly line",
+        "url": ""
+      },
+      {
+        "headline": "A solo builder shipped a memory layer so Claude, Cursor, and Lovable stop forgetting the startup between sessions",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-09-06",
+    "sent": "2026-09-13",
+    "stories": [
+      {
+        "headline": "From $300/mo to $17k/mo in a month, building a launch tool from Vietnam",
+        "url": ""
+      },
+      {
+        "headline": "Pro Watch: a $19/month site-speed tool launched with a free tier for traction",
+        "url": ""
+      },
+      {
+        "headline": "When the model eats your feature, what's left to build",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-09-13",
+    "sent": "2026-09-20",
+    "stories": [
+      {
+        "headline": "Founder replaces content marketing with agents, organic traffic up 34x in 6 months",
+        "url": ""
+      },
+      {
+        "headline": "Dogfooded internal tool becomes a tested feature: the 'built it for myself first' launch pattern",
+        "url": ""
+      },
+      {
+        "headline": "The 'vibe shipping' stack: Cursor/Claude Code for builders, Bolt.new/Lovable for non-technical founders, Supabase+Vercel+Stripe underneath",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-09-20",
+    "sent": "2026-09-27",
+    "stories": [
+      {
+        "headline": "The most useful post this week is the one that isn't working yet",
+        "url": ""
+      },
+      {
+        "headline": "This week's Show HN traffic went to tools that extend your canvas, not replace it",
+        "url": ""
+      },
+      {
+        "headline": "The two-stage stack behind this year's biggest solo exit",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-09-27",
+    "sent": "2026-10-04",
+    "stories": [
+      {
+        "headline": "PaperTrack: 1,000 active users and 50+ paying accounts in a month",
+        "url": ""
+      },
+      {
+        "headline": "\"The hard part turned out not to be the AI\"",
+        "url": ""
+      },
+      {
+        "headline": "Shipped is not the same as successful",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-10-04",
+    "sent": "2026-10-11",
+    "stories": [
+      {
+        "headline": "Self-reported traction on Indie Hackers",
+        "url": ""
+      },
+      {
+        "headline": "One person, two monitoring tools, run by agents",
+        "url": ""
+      },
+      {
+        "headline": "Free-tier hosting and typed AI calls",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-10-11",
+    "sent": "2026-10-18",
+    "stories": [
+      {
+        "headline": "Vaultaire: three weeks to $40K/month, built with AI coding agents",
+        "url": ""
+      },
+      {
+        "headline": "Willison's phone-first loop: prompt an agent, ship a tool the same day",
+        "url": ""
+      },
+      {
+        "headline": "Distribution, not the stack, is the constraint",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-10-18",
+    "sent": "2026-10-25",
+    "stories": [
+      {
+        "headline": "Vaultaire: three-week build, roughly $41K/month",
+        "url": ""
+      },
+      {
+        "headline": "Building is the easy part: launch postmortems this week",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-11-08",
+    "sent": "2026-11-15",
+    "stories": [
+      {
+        "headline": "AWS's 'agents wrote it, humans built the gates' flow scales down to a one-person factory",
+        "url": ""
+      },
+      {
+        "headline": "Show HN's winning wedge this week: open-source, local-first clones of paid tools",
+        "url": ""
+      },
+      {
+        "headline": "Re-price your AI costs before Dec 1: Fable 5.2 got cheaper and Gemini 4 is about to double",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of 2026-11-15",
+    "sent": "2026-11-22",
+    "stories": [
+      {
+        "headline": "Marc Lou's $100K hackathon: 5,497 entrants, 11 past $100",
+        "url": ""
+      },
+      {
+        "headline": "Make 'diff against production' your acceptance test for any big rewrite",
+        "url": ""
+      },
+      {
+        "headline": "Caster launches: product videos that re-record themselves",
+        "url": ""
+      }
+    ]
+  }
+]
