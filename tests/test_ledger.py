@@ -92,6 +92,13 @@ class LedgerTests(unittest.TestCase):
             ledger.add(self.path, "agentic-weekly", {"date_range": "W2", "stories": [{"headline": "b", "url": "https://x"}], }, object())
         self.assertEqual(open(self.path).read(), before)
 
+    def test_long_url_kept_whole_and_delimiters_encoded(self):
+        url = "https://x.test/a?" + "q=1&" * 100 + "z=a|b c"
+        entry = ledger.add(self.path, "agentic-weekly", {"date_range": "W", "stories": [{"headline": "h", "url": url}]}, "d")
+        got = entry["stories"][0]["url"]
+        self.assertTrue(got.startswith("https://x.test/a?q=1&"))
+        self.assertTrue(got.endswith("z=a%7Cb%20c"))
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):

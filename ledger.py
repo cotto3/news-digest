@@ -23,6 +23,7 @@ def load(path: str) -> list[dict]:
 
 
 MAX_HEADLINE = 200
+MAX_URL = 2048
 
 
 def _clean(text) -> str:
@@ -37,7 +38,10 @@ def _clean(text) -> str:
 
 def _clean_url(url) -> str:
     if isinstance(url, str) and url.startswith(("http://", "https://")):
-        return _clean(url).replace(" ", "%20")
+        # Percent-encode anything that could break the one-line, pipe-delimited
+        # output; keep the URL otherwise intact so it still matches the source.
+        url = re.sub(r"[\x00-\x20\x7f|]", lambda m: f"%{ord(m.group()):02X}", url)
+        return url[:MAX_URL]
     return ""
 
 
