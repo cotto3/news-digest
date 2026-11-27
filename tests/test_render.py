@@ -260,9 +260,6 @@ class MainCliTests(unittest.TestCase):
         self.assertIn("Morningtide", out.call_args.args[0])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class HeadlineLinkTests(unittest.TestCase):
     def _story(self, **kw):
@@ -280,3 +277,7 @@ class HeadlineLinkTests(unittest.TestCase):
     def test_non_http_url_is_ignored(self):
         html = render.render_stories([self._story(url="javascript:alert(1)")])
         self.assertNotIn("<a ", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

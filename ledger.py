@@ -9,7 +9,9 @@ and runs `add` after a successful send. The ledger file lives on the orphan
 import argparse
 import json
 import os
+import re
 import sys
+import tempfile
 from datetime import date
 
 
@@ -20,22 +22,49 @@ def load(path: str) -> list[dict]:
         return json.load(f)
 
 
+MAX_HEADLINE = 200
+
+
+def _clean(text) -> str:
+    """Flatten untrusted model/web text to one bounded line.
+
+    `recent` output is fed back into the next agent's context, so a headline
+    must not be able to forge extra ledger lines or fields.
+    """
+    text = re.sub(r"[\x00-\x1f\x7f\s]+", " ", str(text or "")).replace("|", "/").strip()
+    return text[:MAX_HEADLINE]
+
+
+def _clean_url(url) -> str:
+    if isinstance(url, str) and url.startswith(("http://", "https://")):
+        return _clean(url).replace(" ", "%20")
+    return ""
+
+
 def add(path: str, digest: str, data: dict, sent_on: str) -> dict:
     # A blank week would make unrelated issues share one key and overwrite
     # each other, so fall back to the send date.
-    week = str(data.get("date_range") or "").strip() or f"sent {sent_on}"
+    week = _clean(data.get("date_range")) or f"sent {sent_on}"
     entry = {
         "digest": digest,
         "week": week,
         "sent": sent_on,
-        "stories": [{"headline": s.get("headline", ""), "url": s.get("url") or ""}
+        "stories": [{"headline": _clean(s.get("headline")), "url": _clean_url(s.get("url"))}
                     for s in data.get("stories", []) if isinstance(s, dict)],
     }
     entries = [e for e in load(path) if not (e.get("digest") == digest and e.get("week") == week)]
     entries.append(entry)
-    with open(path, "w") as f:
-        json.dump(entries, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    # Write to a sibling temp file and swap it in, so a failed or interrupted
+    # write can never leave the shared history truncated.
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(entries, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        os.replace(tmp, path)
+    except BaseException:
+        os.unlink(tmp)
+        raise
     return entry
 
 

@@ -71,6 +71,27 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ledger.recent([], "agentic-weekly", -1)
 
+    def test_headline_and_url_are_sanitized(self):
+        data = {"date_range": "W\nX", "stories": [
+            {"headline": "Real\nW | fake | https://evil\tx" + "y" * 300, "url": "javascript:1"},
+            {"headline": "ok", "url": 5},
+        ]}
+        entry = ledger.add(self.path, "agentic-weekly", data, "d")
+        self.assertEqual(entry["week"], "W X")
+        h = entry["stories"][0]["headline"]
+        self.assertNotIn("\n", h)
+        self.assertNotIn("|", h)
+        self.assertLessEqual(len(h), 200)
+        self.assertEqual(entry["stories"][0]["url"], "")
+        self.assertEqual(entry["stories"][1]["url"], "")
+
+    def test_failed_write_keeps_previous_ledger(self):
+        ledger.add(self.path, "agentic-weekly", digest("W1", ("a", None)), "d")
+        before = open(self.path).read()
+        with self.assertRaises(TypeError):
+            ledger.add(self.path, "agentic-weekly", {"date_range": "W2", "stories": [{"headline": "b", "url": "https://x"}], }, object())
+        self.assertEqual(open(self.path).read(), before)
+
 
 class LedgerCliTests(unittest.TestCase):
     def setUp(self):
