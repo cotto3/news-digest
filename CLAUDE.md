@@ -48,6 +48,7 @@ Scheduled trigger (Anthropic cloud)
     {
       "section": "string",
       "headline": "string",
+      "url": "optional primary-source URL; renders as a linked headline (http/https with a host only)",
       "bullets": ["strings"],
       "framing_watch": "optional string"
     }
@@ -61,6 +62,8 @@ Scheduled trigger (Anthropic cloud)
 **Sources rule:** there is a single `sources_consulted` list at the footer — per-story source lists were removed because they were incomplete in practice (outlets named in `framing_watch` for coverage comparison were often missing from a story's own `sources`). Include *every* outlet that influenced the digest in any way, including ones referenced for framing/comparison.
 
 **`render_sources_consulted` is defensive on purpose.** The research agent (Sonnet 4.6) sometimes serializes `sources_consulted` as a JSON-stringified array instead of a real list — that would previously leak literal `[{"name":...}]` text into the email footer. `render.py` now (a) `json.loads` any string input and retries, and (b) renders any list item that isn't a `{name,url}` dict as a plain-text `<span>` instead of skipping or crashing. Keep this recovery path — the agents are non-deterministic and this is the only guardrail between bad JSON and a visibly broken email.
+
+**Coverage ledger (`ledger.py`).** The Agentic and Indie weekly agents remember what they already sent. `covered.json` lives on the orphan `digest-ledger` branch, not on main. Each run mounts it with `git worktree add /tmp/ledger FETCH_HEAD`, runs `ledger.py recent` before researching, `ledger.py add` after each send, and pushes `HEAD:digest-ledger`. The routine's outcome branch is set to `digest-ledger` so that push is allowed. Headlines are model-written from web content and get fed back into the next run, so `ledger.py` flattens them to one bounded line and encodes URLs. Keep that sanitization. It was seeded on 2026-11-26 from the last 12 issues of each digest.
 
 **Tests.** `python3 -m unittest tests.test_render -v` from the repo root. Add regression cases to `tests/test_render.py` — do not write one-off scripts in `/tmp/`.
 
@@ -80,6 +83,16 @@ Scheduled trigger (Anthropic cloud)
 ## Remote Execution
 
 Triggers are managed via `RemoteTrigger` API (or https://claude.ai/code/scheduled). The agents run in Anthropic's cloud with a git checkout of this repo. Allowed tools: `Bash`, `Write`, `WebSearch`, `WebFetch`.
+
+### Weekly Agentic + Indie prompt (rewritten 2026-11-26)
+
+Lessons from the runs that failed or came out thin, now encoded in the prompt:
+- **2026-11-08:** a Bash heredoc tripped a permission prompt and the unattended run hung, so nothing was sent. The agent now writes JSON with the Write tool and is told never to wait for input.
+- **2026-11-01:** every `r.jina.ai` fetch returned 401. Fetches now go direct first, with jina only as a fallback.
+- Quiet weeks now ship a short issue instead of being skipped.
+- Fixed topic searches (context engineering, skill libraries) made the same themes recur. Searches are now open-ended and checked against the ledger.
+- `sources_consulted` must list only cited sources. It had grown to 30+ entries padded with listicles.
+- The readers are a small group of engineers and founders, so each story ends with a tool-agnostic "Try this:" bullet rather than advice tailored to one person.
 
 ### Recipient management (important)
 
