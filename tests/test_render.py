@@ -443,6 +443,10 @@ class EscapingTests(unittest.TestCase):
                 self.assertNotIn("<a ", html)
                 self.assertIn(">N</span>", html)
 
+    def test_uppercase_scheme_still_links(self):
+        html = render.render_sources_consulted([{"name": "N", "url": "HTTPS://x.test/a"}])
+        self.assertIn('href="HTTPS://x.test/a"', html)
+
     def test_source_url_quote_is_escaped(self):
         html = render.render_sources_consulted(
             [{"name": "N", "url": 'https://x.test/"onmouseover="y'}])

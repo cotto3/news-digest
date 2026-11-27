@@ -141,7 +141,7 @@ def _list(items, size=16, profile=NEWS):
 
 def _linkable(url) -> bool:
     """Only well-formed http(s) URLs that encode as UTF-8 become links."""
-    if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+    if not (isinstance(url, str) and url.lower().startswith(("http://", "https://"))):
         return False
     try:
         url.encode("utf-8")
