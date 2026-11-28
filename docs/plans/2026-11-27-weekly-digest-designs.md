@@ -10,7 +10,7 @@
 
 ### Task 1: Style both weekly editions
 
-**Status:** in_progress
+**Status:** complete
 
 **Review base:** 5d3187641e228cebe6c7dad403c04098d2b99a40
 
