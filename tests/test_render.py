@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import unittest
+from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -297,7 +298,7 @@ GOLDEN_DIR = os.path.join(ROOT, "tests", "fixtures", "news_golden")
 
 
 class NewsGoldenTests(unittest.TestCase):
-    """News digests must render byte-for-byte as they did before style profiles."""
+    """News digests must match their approved HTML."""
 
     def test_news_digests_match_golden_renders(self):
         names = sorted(f for f in os.listdir(GOLDEN_DIR) if f.endswith(".html"))
@@ -319,7 +320,7 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(render.profile_for(name)["name"], "dev")
 
     def test_other_digests_use_news_profile(self):
-        for name in ("iran-daily", "global-weekly", "nyc-weekly", "daily-brief", "nope"):
+        for name in ("iran-daily", "daily-brief", "nope"):
             self.assertEqual(render.profile_for(name)["name"], "news")
 
     def test_dev_render_uses_sans_and_tldr(self):
@@ -329,6 +330,70 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("#ffffff", html)
         self.assertNotIn("Georgia", html)
         self.assertIn("Mar 23, 2026", html)
+
+
+class WeeklyDesignTests(unittest.TestCase):
+    DATA = {
+        "title": "News & <Views>",
+        "date_range": "Week of 2026-11-22",
+        "summary": ["The brief"],
+        "stories": [
+            {"section": "East & West", "headline": "First <story>",
+             "url": "https://example.com/article?a=1&b=2", "bullets": ["The details"],
+             "framing_watch": "Why it matters"},
+            {"section": "East & West", "headline": "Second story", "bullets": ["Follow-up"]},
+            {"section": "The region", "headline": "Third story",
+             "url": "https://example.com/region", "bullets": ["Regional update"]},
+        ],
+        "this_week": ["This week's events"],
+        "what_to_watch": ["What's next"],
+        "sources_consulted": [{"name": "A source", "url": "https://example.com/sources"}],
+    }
+
+    def test_global_weekly_has_a_centered_navy_serif_masthead_and_thin_rules(self):
+        html = render.render("global-weekly", self.DATA)
+        self.assertIn("text-align:center;background-color:#142842", html)
+        self.assertIn(f"font-family:{render.SERIF};font-size:40px", html)
+        self.assertIn("border-bottom:1px solid #c5d3e2", html)
+
+    def test_nyc_weekly_has_a_left_aligned_sans_masthead_and_green_section_bars(self):
+        html = render.render("nyc-weekly", self.DATA)
+        self.assertIn("text-align:left;background-color:#fff9ec", html)
+        self.assertIn(f"font-family:{render.DEV_SANS};font-size:38px", html)
+        self.assertIn("background-color:#2f5d3a", html)
+
+    def test_weekly_headline_links_are_underlined(self):
+        for name in ("global-weekly", "nyc-weekly"):
+            with self.subTest(name=name):
+                html = render.render(name, self.DATA)
+                self.assertRegex(
+                    html,
+                    r'<h2[^>]*><a href="https://example.com/article\?a=1&amp;b=2" '
+                    r'style="[^"]*text-decoration:underline[^"]*">First &lt;story&gt;</a>',
+                )
+
+    def test_weekly_designs_preserve_the_text_and_link_order(self):
+        class EmailContent(HTMLParser):
+            def __init__(self, html):
+                super().__init__()
+                self.text = []
+                self.links = []
+                self.feed(html)
+
+            def handle_data(self, data):
+                if data.strip():
+                    self.text.append(data.strip())
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "a":
+                    self.links.append(dict(attrs)["href"])
+
+        original = EmailContent(render.render("unknown-digest", self.DATA))
+        for name in ("global-weekly", "nyc-weekly"):
+            with self.subTest(name=name):
+                styled = EmailContent(render.render(name, self.DATA))
+                self.assertEqual(styled.text, original.text)
+                self.assertEqual(styled.links, original.links)
 
 
 class DevTransformTests(unittest.TestCase):

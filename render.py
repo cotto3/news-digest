@@ -30,9 +30,8 @@ ACCENTS = {
 }
 DEFAULT_ACCENT = INK
 
-# Style profiles. "news" is the newspaper look and must keep rendering
-# byte-for-byte (tests/fixtures/news_golden guards it). "dev" is the modern
-# dev-newsletter look for the tech weeklies.
+# Style profiles. "news" is the original newspaper look for the daily digests.
+# The two news weeklies share its markup and have their own typography and color.
 PROFILES = {
     "news": {
         "name": "news", "page_bg": "#efe9df", "card_bg": "#fbf8f3", "ink": INK,
@@ -49,7 +48,34 @@ PROFILES = {
 }
 NEWS = PROFILES["news"]
 DEV = PROFILES["dev"]
-STYLES = {"agentic-weekly": "dev", "indie-saas-weekly": "dev"}
+PROFILES.update({
+    "global": {
+        **NEWS,
+        "name": "global", "page_bg": "#e4ebf2", "card_bg": "#f8fafc", "ink": "#172840",
+        "body": "#2c4058", "muted": "#4c617b", "rule": "#c5d3e2", "footer_rule": "#c5d3e2",
+        "box_bg": "#edf3fa", "summary_size": 18, "body_size": 17, "side_padding": 38,
+        "masthead_bg": "#142842", "masthead_align": "center", "masthead_padding": "36px 32px 40px",
+        "masthead_ink": "#ffffff", "masthead_label": "#afcbea", "masthead_date": "#d6e5f5",
+        "masthead_size": 40, "masthead_weight": 700, "masthead_border": "border-bottom:3px solid #8caecc;",
+        "section_margin": "35px 0 19px", "headline_size": 23, "headline_decoration": "underline",
+    },
+    "nyc": {
+        **NEWS,
+        "name": "nyc", "page_bg": "#eee8d8", "card_bg": "#fff9ec", "ink": "#222f24",
+        "body": "#333b2e", "muted": "#535e4e", "rule": "#d5dbc9", "footer_rule": "#98ad92",
+        "box_bg": "#eaf0e2", "head_font": DEV_SANS, "body_font": DEV_SANS, "label_font": DEV_SANS,
+        "summary_size": 16, "body_size": 15, "side_padding": 28,
+        "masthead_bg": "#fff9ec", "masthead_align": "left", "masthead_padding": "28px 28px 21px",
+        "masthead_ink": "#213c2a", "masthead_label": "#2f5d3a", "masthead_date": "#535e4e",
+        "masthead_size": 38, "masthead_weight": 800, "masthead_border": "border-top:5px solid #2f5d3a;",
+        "section_bar": True, "section_margin": "19px 0 15px",
+        "headline_size": 20, "headline_decoration": "underline",
+    },
+})
+STYLES = {
+    "agentic-weekly": "dev", "indie-saas-weekly": "dev",
+    "global-weekly": "global", "nyc-weekly": "nyc",
+}
 
 
 def profile_for(template_name: str) -> dict:
@@ -154,6 +180,17 @@ def _linkable(url) -> bool:
 
 
 def render_masthead(title, date_range, accent=DEFAULT_ACCENT, profile=NEWS) -> str:
+    if "masthead_bg" in profile:
+        return (f'<tr><td style="padding:{profile["masthead_padding"]};text-align:{profile["masthead_align"]};'
+                f'background-color:{profile["masthead_bg"]};{profile["masthead_border"]}">\n'
+                f'  <p style="margin:0 0 12px;font-family:{profile["label_font"]};font-size:11px;font-weight:700;'
+                f'letter-spacing:3px;text-transform:uppercase;color:{profile["masthead_label"]}">Morningtide</p>\n'
+                f'  <h1 style="margin:0;font-family:{profile["head_font"]};font-size:{profile["masthead_size"]}px;'
+                f'line-height:1.1;letter-spacing:-0.8px;font-weight:{profile["masthead_weight"]};'
+                f'color:{profile["masthead_ink"]}">{title}</h1>\n'
+                f'  <p style="margin:11px 0 0;font-family:{profile["body_font"]};font-size:14px;'
+                f'line-height:1.4;color:{profile["masthead_date"]}">{date_range}</p>\n'
+                f'</td></tr>\n')
     if not _is_dev(profile):
         return (f'<tr><td style="padding:36px 40px 0;text-align:center">\n'
                 f'  <p style="margin:0 0 14px;font-family:{SANS};font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:{accent}">Morningtide</p>\n'
@@ -229,28 +266,36 @@ def render_stories(stories: list[dict], accent=DEFAULT_ACCENT, profile=NEWS) -> 
             continue
 
         if new_section:
-            html += (f'<p style="margin:36px 0 22px;padding:0 0 8px;border-bottom:1px solid {RULE};'
-                     f'font-family:{SANS};font-size:11px;font-weight:700;letter-spacing:2px;'
-                     f'text-transform:uppercase;color:{accent}">{_esc(section)}</p>\n')
+            section_style = f'padding:0 0 8px;border-bottom:1px solid {profile["rule"]};'
+            section_color = accent
+            if profile.get("section_bar"):
+                section_style = f'padding:8px 11px;background-color:{accent};'
+                section_color = "#ffffff"
+            html += (f'<p style="margin:{profile.get("section_margin", "36px 0 22px")};{section_style}'
+                     f'font-family:{profile["label_font"]};font-size:11px;font-weight:700;letter-spacing:2px;'
+                     f'text-transform:uppercase;color:{section_color}">{_esc(section)}</p>\n')
         else:
-            html += f'<div style="margin:6px 0 24px;width:48px;border-top:1px solid {RULE};font-size:0;line-height:0">&nbsp;</div>\n'
+            html += (f'<div style="margin:6px 0 24px;width:48px;border-top:1px solid {profile["rule"]};'
+                     'font-size:0;line-height:0">&nbsp;</div>\n')
 
         headline = _esc(story["headline"])
         url = story.get("url")
         if _linkable(url):
+            decoration = profile.get("headline_decoration", "none")
             headline = (f'<a href="{htmllib.escape(url, quote=True)}" '
-                        f'style="color:{INK};text-decoration:none">{headline}</a>')
-        html += (f'<h2 style="margin:0 0 12px;font-family:{SERIF};font-size:21px;line-height:1.3;'
-                 f'font-weight:700;color:{INK}">{headline}</h2>\n')
-        html += _list(story.get("bullets", []))
+                        f'style="color:{profile["ink"]};text-decoration:{decoration}">{headline}</a>')
+        html += (f'<h2 style="margin:0 0 12px;font-family:{profile["head_font"]};'
+                 f'font-size:{profile.get("headline_size", 21)}px;line-height:1.3;'
+                 f'font-weight:700;color:{profile["ink"]}">{headline}</h2>\n')
+        html += _list(story.get("bullets", []), size=profile["body_size"], profile=profile)
 
         framing = story.get("framing_watch")
         if framing:
             html += (f'<div style="margin:14px 0 8px;padding:2px 0 2px 16px;border-left:2px solid {accent}">'
-                     f'<span style="font-family:{SANS};font-size:10px;font-weight:700;letter-spacing:1.5px;'
+                     f'<span style="font-family:{profile["label_font"]};font-size:10px;font-weight:700;letter-spacing:1.5px;'
                      f'text-transform:uppercase;color:{accent}">Framing Watch</span><br>'
-                     f'<span style="font-family:{SERIF};font-size:14.5px;font-style:italic;line-height:1.55;'
-                     f'color:{MUTED}">{_esc(framing)}</span></div>\n')
+                     f'<span style="font-family:{profile["body_font"]};font-size:14.5px;font-style:italic;line-height:1.55;'
+                     f'color:{profile["muted"]}">{_esc(framing)}</span></div>\n')
 
         html += '<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>\n'
 
@@ -298,7 +343,8 @@ def render_extra_sections(data: dict, accent=DEFAULT_ACCENT, profile=NEWS) -> st
             continue
         title = "This Week in NYC" if key == "this_week" else "What to Watch"
         size = 15 if not _is_dev(profile) else 14.5
-        html += (f'<tr><td style="padding:8px 40px 28px"><div style="background:{profile["box_bg"]};'
+        html += (f'<tr><td style="padding:8px {profile.get("side_padding", 40)}px 28px">'
+                 f'<div style="background:{profile["box_bg"]};'
                  f'border-top:3px solid {accent};padding:20px 24px 12px">\n'
                  + _label(title, accent, profile=profile) + _list(section, size=size, profile=profile)
                  + '</div></td></tr>\n')
@@ -321,7 +367,7 @@ def render(template_name: str, data: dict) -> str:
         page_bg=profile["page_bg"], card_bg=profile["card_bg"], ink=profile["ink"],
         muted=profile["muted"], footer_rule=profile["footer_rule"],
         label_font=profile["label_font"], body_font=profile["body_font"],
-        brief_label=profile["brief_label"],
+        brief_label=profile["brief_label"], side_padding=profile.get("side_padding", 40),
     )
 
 
