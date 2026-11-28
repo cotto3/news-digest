@@ -446,5 +446,495 @@
         "url": ""
       }
     ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "Week of 2026-10-18",
+    "sent": "2026-10-18",
+    "stories": [
+      {
+        "headline": "France erupts in nationwide protests",
+        "url": ""
+      },
+      {
+        "headline": "EU sanctions on Russia; Hungary-Ukraine thaw",
+        "url": ""
+      },
+      {
+        "headline": "Black Sea ship attack and Irish public-sector strike",
+        "url": ""
+      },
+      {
+        "headline": "Houthi-Saudi strikes escalate",
+        "url": ""
+      },
+      {
+        "headline": "Cargo ships sunk near the Strait of Hormuz",
+        "url": ""
+      },
+      {
+        "headline": "Ebola in Kenya; Horn of Africa tensions",
+        "url": ""
+      },
+      {
+        "headline": "Hurricanes hit Mexico and Florida; Oregon school shooting",
+        "url": ""
+      },
+      {
+        "headline": "Latin America: security, politics and environment",
+        "url": ""
+      },
+      {
+        "headline": "Pakistan imposes emergency rule in Khyber Pakhtunkhwa",
+        "url": ""
+      },
+      {
+        "headline": "Nobel economics, Getty bankruptcy, UniCredit-Commerzbank",
+        "url": ""
+      },
+      {
+        "headline": "Leap seconds to be abolished; oldest shipwreck excavated",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "Week of 2026-10-18",
+    "sent": "2026-10-18",
+    "stories": [
+      {
+        "headline": "ICE shooting in Marble Hill sparks fear and backlash",
+        "url": ""
+      },
+      {
+        "headline": "Midtown subway platform shooting",
+        "url": ""
+      },
+      {
+        "headline": "NYPD accountability and the Tisch question",
+        "url": ""
+      },
+      {
+        "headline": "Suspicious powder sent to New York Democrats",
+        "url": ""
+      },
+      {
+        "headline": "Carriage horse ban deal draws union criticism",
+        "url": ""
+      },
+      {
+        "headline": "Mamdani names labor relations chief; joins Hochul campaign",
+        "url": ""
+      },
+      {
+        "headline": "Nepotism lawsuit and ticket amnesty",
+        "url": ""
+      },
+      {
+        "headline": "Congestion pricing funds new Bryant Park elevators",
+        "url": ""
+      },
+      {
+        "headline": "Paper exams, school choice and CUNY scholarship delays",
+        "url": ""
+      },
+      {
+        "headline": "Pfizer Building repairs",
+        "url": ""
+      },
+      {
+        "headline": "Winter Village turns 25; fall events",
+        "url": ""
+      },
+      {
+        "headline": "Healthcare safety net enrollment drops",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "Week of 2026-10-25",
+    "sent": "2026-10-25",
+    "stories": [
+      {
+        "headline": "Houthi attacks escalate against Saudi Arabia",
+        "url": ""
+      },
+      {
+        "headline": "West Bank operations intensify; Hormuz tanker strikes reported",
+        "url": ""
+      },
+      {
+        "headline": "Sudan: deadly Abyei drone strike, army gains in Blue Nile",
+        "url": ""
+      },
+      {
+        "headline": "Fuel-price protests sweep France and Italy",
+        "url": ""
+      },
+      {
+        "headline": "Ukraine diplomacy: Witkoff meets Putin as Black Sea shipping is hit",
+        "url": ""
+      },
+      {
+        "headline": "Brazil votes; Quebec flips; Cuba and Mexico legal moves",
+        "url": ""
+      },
+      {
+        "headline": "Haiti rescue mission and Ecuador arrest",
+        "url": ""
+      },
+      {
+        "headline": "Tibet earthquake and Typhoon Champi",
+        "url": ""
+      },
+      {
+        "headline": "Fuel prices bite from Europe to South Africa",
+        "url": ""
+      },
+      {
+        "headline": "Nuclear waste licence, Mars-moons launch, and a PHP exploit",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "Week of 2026-10-25",
+    "sent": "2026-10-25",
+    "stories": [
+      {
+        "headline": "Council bans Central Park horse carriages, passes scaled-back COPA",
+        "url": ""
+      },
+      {
+        "headline": "Early voting underway; ICE tensions and an Adams-era corruption allegation",
+        "url": ""
+      },
+      {
+        "headline": "MTA announces $1.9B A/C resignalling, its largest ever",
+        "url": ""
+      },
+      {
+        "headline": "Lincoln Tunnel deck to stage Midtown bus terminal rebuild",
+        "url": ""
+      },
+      {
+        "headline": "Discrimination suit over broker's accidental text; Herald Square billboard",
+        "url": ""
+      },
+      {
+        "headline": "Midtown subway shooting arrest and a Queens home invasion",
+        "url": ""
+      },
+      {
+        "headline": "Con Edison worker killing on the GWB",
+        "url": ""
+      },
+      {
+        "headline": "Archdiocese settlement and a Rangers farewell",
+        "url": ""
+      },
+      {
+        "headline": "Home health aides protest unresolved cases",
+        "url": ""
+      },
+      {
+        "headline": "Little education coverage found this week",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "Week of 2026-11-01",
+    "sent": "2026-11-01",
+    "stories": [
+      {
+        "headline": "UN General Assembly again urges end to U.S. embargo on Cuba",
+        "url": ""
+      },
+      {
+        "headline": "Brazil: Flavio Bolsonaro leaves for the U.S. after losing the runoff",
+        "url": ""
+      },
+      {
+        "headline": "Haiti sets election date; El Salvador sends troops",
+        "url": ""
+      },
+      {
+        "headline": "Poland: police enter Constitutional Tribunal after president's suspension",
+        "url": ""
+      },
+      {
+        "headline": "Strikes and protests across Italy, France, Germany and the UK",
+        "url": ""
+      },
+      {
+        "headline": "Ukraine: deadly Dnipro strike, local ceasefire in Oleshky",
+        "url": ""
+      },
+      {
+        "headline": "Cyclone Arnab hits Andhra Pradesh; India's largest IPO",
+        "url": ""
+      },
+      {
+        "headline": "Erin Patterson's appeal rejected in Australia",
+        "url": ""
+      },
+      {
+        "headline": "Israel election yields no clear majority",
+        "url": ""
+      },
+      {
+        "headline": "Gulf and Yemen tensions: Saudi strikes, Iran talks",
+        "url": ""
+      },
+      {
+        "headline": "Sudan drone strike; Jordan hits IS in Syria",
+        "url": ""
+      },
+      {
+        "headline": "Central banks: Lagarde to leave ECB; Bank of Canada hikes",
+        "url": ""
+      },
+      {
+        "headline": "Binance $6.3B theft; DoorDash to buy Instacart",
+        "url": ""
+      },
+      {
+        "headline": "Record greenhouse gas levels; ancient Martian meteorite",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "Week of 2026-11-01",
+    "sent": "2026-11-01",
+    "stories": [
+      {
+        "headline": "Village Halloween Parade on Saturday, Oct 31",
+        "url": ""
+      },
+      {
+        "headline": "NYC Marathon weekend overlaps Halloween",
+        "url": ""
+      },
+      {
+        "headline": "J/M weekend service changes continue",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "Week of 2026-11-15",
+    "sent": "2026-11-15",
+    "stories": [
+      {
+        "headline": "Iran strikes US base in Bahrain as Hormuz attacks continue",
+        "url": ""
+      },
+      {
+        "headline": "Gaza hospital strike and freezing conditions; Ebola cases in DR Congo pass 11,000",
+        "url": ""
+      },
+      {
+        "headline": "Abu Dhabi talks yield a major prisoner swap but no ceasefire",
+        "url": ""
+      },
+      {
+        "headline": "Strikes and mass marches across Europe",
+        "url": ""
+      },
+      {
+        "headline": "Post-midterm Washington: Democrats take both chambers; Colom wins Mississippi",
+        "url": ""
+      },
+      {
+        "headline": "Haiti forces retake national stadium; US labels Guatemalan gangs terrorists",
+        "url": ""
+      },
+      {
+        "headline": "Indonesia's vice president resigns; Bangladesh garment belt shuts down",
+        "url": ""
+      },
+      {
+        "headline": "Wall Street snaps four-week losing streak; oil swings on Hormuz",
+        "url": ""
+      },
+      {
+        "headline": "Jensen Huang resigns as Nvidia CEO",
+        "url": ""
+      },
+      {
+        "headline": "Perseverance confirms organic carbon in ancient Mars rocks",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "Week of 2026-11-15",
+    "sent": "2026-11-15",
+    "stories": [
+      {
+        "headline": "Flatbush building collapse kills eight",
+        "url": ""
+      },
+      {
+        "headline": "Mamdani moves to disband NYPD's Strategic Response Group",
+        "url": ""
+      },
+      {
+        "headline": "November financial plan: budget grows to $129.2B, $6.2B FY28 gap remains",
+        "url": ""
+      },
+      {
+        "headline": "White House grants 90-day delay on new SNAP rules for bodegas",
+        "url": ""
+      },
+      {
+        "headline": "Ballot-question wins set up faster bus lanes and outdoor dining",
+        "url": ""
+      },
+      {
+        "headline": "MTA eyes 4% fare and toll hike for 2027",
+        "url": ""
+      },
+      {
+        "headline": "FAA ground stop snarls NYC airports",
+        "url": ""
+      },
+      {
+        "headline": "Manhattan rents near records as vacancies hit lowest since 2020",
+        "url": ""
+      },
+      {
+        "headline": "Collapse puts scrutiny on adjacent-excavation rules",
+        "url": ""
+      },
+      {
+        "headline": "City clears class-size target, with an asterisk",
+        "url": ""
+      },
+      {
+        "headline": "Wall Street gains lift city revenue",
+        "url": ""
+      },
+      {
+        "headline": "New restaurants open across the city",
+        "url": ""
+      },
+      {
+        "headline": "City launches winter response; Leonids peak this week",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "Week of 2026-11-22",
+    "sent": "2026-11-22",
+    "stories": [
+      {
+        "headline": "U.S. deepens military ties with Venezuela as Hegseth tours the region",
+        "url": ""
+      },
+      {
+        "headline": "U.S., Mexico and Bolivia lose measles elimination status",
+        "url": ""
+      },
+      {
+        "headline": "Ukraine hits the Crimean Bridge three times in four days; Russia closes it",
+        "url": ""
+      },
+      {
+        "headline": "EU clears UniCredit\u2013Commerzbank merger and signs Indonesia trade pact",
+        "url": ""
+      },
+      {
+        "headline": "Trump, Xi and Putin issue 'peace declaration' at historic Shenzhen APEC summit",
+        "url": ""
+      },
+      {
+        "headline": "World Court rules Myanmar committed genocide against the Rohingya",
+        "url": ""
+      },
+      {
+        "headline": "Gulf war widens: Houthis hit Riyadh, U.S. strikes Iran's Qeshm Island",
+        "url": ""
+      },
+      {
+        "headline": "Africa: South Africa's ANC loses ground, Senegal budget by decree, Sudan toll mounts",
+        "url": ""
+      },
+      {
+        "headline": "Anthropic's record IPO and Nvidia's post-Huang earnings test the AI trade",
+        "url": ""
+      },
+      {
+        "headline": "Voyager 1 reaches one light-day from Earth; outages hit Apple and PlayStation",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "Week of 2026-11-22",
+    "sent": "2026-11-22",
+    "stories": [
+      {
+        "headline": "Mamdani lays out plan to close Rikers by 2032",
+        "url": ""
+      },
+      {
+        "headline": "Mayor sidelined by Achilles tear; horse-carriage ban becomes law",
+        "url": ""
+      },
+      {
+        "headline": "Bus service under strain: sick days, slow routes and EAGLE team discipline",
+        "url": ""
+      },
+      {
+        "headline": "Penn Station and MTA funding fights simmer",
+        "url": ""
+      },
+      {
+        "headline": "6,000+ homeless-housing units sat empty as affordability protests grow",
+        "url": ""
+      },
+      {
+        "headline": "Pied-\u00e0-terre tax projected at $500M; city sues Bronx landlord",
+        "url": ""
+      },
+      {
+        "headline": "Flatbush collapse aftermath: 8 dead, contractors under scrutiny",
+        "url": ""
+      },
+      {
+        "headline": "Lithium-ion battery fires called 'a crisis of epic proportions'",
+        "url": ""
+      },
+      {
+        "headline": "City mourns Bronx teen; subway shove and Chinatown killing",
+        "url": ""
+      },
+      {
+        "headline": "Holiday season arrives ahead of the 100th Macy's Parade",
+        "url": ""
+      },
+      {
+        "headline": "Amazon fights delivery-worker bill; protests at Anthropic's Nasdaq debut",
+        "url": ""
+      },
+      {
+        "headline": "Public-school enrollment drops 3% as class-size compliance claimed",
+        "url": ""
+      }
+    ]
   }
 ]
