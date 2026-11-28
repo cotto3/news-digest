@@ -10,7 +10,9 @@
 
 ### Task 1: Style both weekly editions
 
-**Status:** pending
+**Status:** in_progress
+
+**Review base:** 5d3187641e228cebe6c7dad403c04098d2b99a40
 
 **Files:** `render.py`, `tests/test_render.py`, and the three affected Global and NYC goldens in `tests/fixtures/news_golden/`. Adjust `templates/base.html` only if needed while preserving other output.
 
