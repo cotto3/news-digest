@@ -936,5 +936,51 @@
         "url": ""
       }
     ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of November 22, 2026",
+    "sent": "2026-11-29",
+    "stories": [
+      {
+        "headline": "Anthropic's Rust rewrite of the Messages API reached 99.6% output parity only once agents were checked against shadowed production traffic",
+        "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "headline": "Telling Claude Code its output is unreviewed training data raised kernel-task timeouts from 6% to 36%",
+        "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+      },
+      {
+        "headline": "Google will require AI agents to reach Workspace through its own MCP servers from February 2027, and the public Gmail server can't send mail",
+        "url": "https://workspace.google.com/terms/ai-tools"
+      },
+      {
+        "headline": "Claude Code 2.1.332 lets MCP servers ship skills, and adds a hook to block a skill's shell commands as it loads",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "headline": "Willison: for diagrams, posters and game assets, have the model write SVG or HTML code instead of using an image model",
+        "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of November 22, 2026",
+    "sent": "2026-11-29",
+    "stories": [
+      {
+        "headline": "Virlo passes $50K in November gross volume, up 23% on October, after shipping a Claude connector and merging API and app credits",
+        "url": "https://x.com/nicmauro/status/2126486764886134994"
+      },
+      {
+        "headline": "FidoVet's two-model photo reader costs about 5 cents per call in practice, not the 1.5-2 cents it budgeted",
+        "url": "https://www.indiehackers.com/post/i-built-a-pet-health-app-alone-with-ai-that-reads-vet-booklets-launching-it-on-kickstarter-on-dec-1st-ms1cohoBxvRoCHqHtC9G"
+      },
+      {
+        "headline": "Declone was named in 0 of 30 AI-assistant answers, and the first fix was getting indexed in Bing",
+        "url": "https://www.indiehackers.com/post/chatgpt-recommends-8-tools-for-my-exact-problem-mine-isnt-one-of-them-AQykyNTtBS5CdTjZOx7P"
+      }
+    ]
   }
 ]
