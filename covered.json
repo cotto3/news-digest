@@ -982,5 +982,44 @@
         "url": "https://www.indiehackers.com/post/chatgpt-recommends-8-tools-for-my-exact-problem-mine-isnt-one-of-them-AQykyNTtBS5CdTjZOx7P"
       }
     ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "November 23\u201329, 2026",
+    "sent": "2026-11-29",
+    "stories": [
+      {
+        "headline": "Senate Majority Leader Andrea Stewart-Cousins dies, leaving Albany's top Senate post open before budget season",
+        "url": "https://gothamist.com/news/ny-senate-leader-andrea-stewart-cousins-death-leaves-dems-scrambling-to-figure-out-whats-next"
+      },
+      {
+        "headline": "Council inquiry says prediction markets target young New Yorkers; executives asked to testify Dec. 14",
+        "url": "https://council.nyc.gov/press/2026/11/24/3369/"
+      },
+      {
+        "headline": "City-Lyft deal caps Citi Bike member e-bike rides at $3.65 for up to 45 minutes",
+        "url": "https://www.cbsnews.com/newyork/news/citi-bike-capped-rides-fees-membership-nyc-zohran-mamdani/"
+      },
+      {
+        "headline": "Senior and disability rent freeze now open to households earning up to $75,000",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/11/mamdani-administration-and-city-legislative-partners-expand-rent"
+      },
+      {
+        "headline": "NYC sues to block HUD rule that could force mixed-status families out of subsidized housing",
+        "url": "https://www.amny.com/news/mamdani-joins-lawsuit-against-trump-housing-rule/"
+      },
+      {
+        "headline": "12-year-old charged with attempted murder in D train beating near Fort Hamilton Parkway",
+        "url": "https://www.amny.com/news/brooklyn-subway-beating-boy-charged-11282026/"
+      },
+      {
+        "headline": "Nor'easter pushes the 100th Macy's parade to Saturday for the first time in its history",
+        "url": "https://www.amny.com/news/decision-balloons-macys-thanksgiving-day-parade/"
+      },
+      {
+        "headline": "Comptroller dashboard: 11.3% of city storefronts sit vacant, with Brooklyn at a record high",
+        "url": "https://www.amny.com/news/16000-empty-storefronts-nyc-dashboard/"
+      }
+    ]
   }
 ]
