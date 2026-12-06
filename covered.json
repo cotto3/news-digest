@@ -1110,5 +1110,83 @@
         "url": "https://drawsolve.com/blog/building-with-ai"
       }
     ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "November 30 \u2013 December 6, 2026",
+    "sent": "2026-12-06",
+    "stories": [
+      {
+        "headline": "Gulf war: tankers hit mines, a U.S. F-16 goes down and Houthi fire reaches central Riyadh",
+        "url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/"
+      },
+      {
+        "headline": "Eisenkot signs Bennett and Lapid but is still short of a Knesset majority",
+        "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand"
+      },
+      {
+        "headline": "UAE quits the U.S.-led Quad on Sudan as Washington seeks a 90-day truce",
+        "url": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan"
+      },
+      {
+        "headline": "Russia's daytime strikes on Kyiv kill civilians and damage the German embassy and the national opera",
+        "url": "https://www.euronews.com/2026/12/02/russian-drone-crashes-near-german-embassy-in-kyiv-damaging-nearby-opera-house"
+      },
+      {
+        "headline": "Estonia seals its Russian border as Denmark and the Netherlands join France's nuclear umbrella",
+        "url": "https://www.aljazeera.com/news/2026/12/1/why-is-estonia-closing-all-border-crossings-with-russia"
+      },
+      {
+        "headline": "India's parliament votes to expand the Lok Sabha to as many as 850 seats",
+        "url": "https://gulfnews.com/world/asia/india/indias-parliament-passes-bills-to-expand-lok-sabha-boost-womens-representation-1.500770226"
+      },
+      {
+        "headline": "Edmundo Gonz\u00e1lez returns to Venezuela after two years in exile",
+        "url": "https://www.opb.org/article/2026/12/04/edmundo-gonzalez-returns-to-venezuela/"
+      },
+      {
+        "headline": "U.S. payrolls fall 6,000 in November, ahead of a Fed decision on another rate rise",
+        "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "November 30 \u2013 December 6, 2026",
+    "sent": "2026-12-06",
+    "stories": [
+      {
+        "headline": "Council passes e-bike crackdown, including a phased ban on Class III bikes, and free abortion pills at city clinics",
+        "url": "https://council.nyc.gov/press/2026/12/03/3402/"
+      },
+      {
+        "headline": "Senate Democrats pick Shelley Mayer to succeed Andrea Stewart-Cousins",
+        "url": "https://www.cityandstateny.com/politics/2026/12/after-unanimous-vote-lead-state-senate-mayer-unveils-leadership-team/417577/"
+      },
+      {
+        "headline": "Judge bars Kalshi from offering sports bets to New Yorkers under 21",
+        "url": "https://amny.com/news/new-yorkers-under-21-barred-kalshi/"
+      },
+      {
+        "headline": "Mamdani's five-year streets plan trades lane-mile quotas for bus-speed and bike-trip targets",
+        "url": "https://nyc.streetsblog.org/2026/12/01/zohran-mamdani-streets-master-plan"
+      },
+      {
+        "headline": "Fair Fares expansion takes effect, opening half-price rides to 1.3 million New Yorkers",
+        "url": "https://council.nyc.gov/press/2026/11/30/3374/"
+      },
+      {
+        "headline": "City issues rules to bring basement apartments up to code without evicting tenants",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-unveils-plan-to-make-basement-apartments-safer-and"
+      },
+      {
+        "headline": "Chef beaten on D train platform dies; DA to seek murder charge against 17-year-old",
+        "url": "https://abc7ny.com/story/brooklyn-chef-jacky-jie-cai-liang-dies-vicious-subway-attack-da-says/20118635/"
+      },
+      {
+        "headline": "City switches off Google AI on student devices and weighs dropping Google Search",
+        "url": "https://www.chalkbeat.org/newyork/2026/12/03/nyc-schools-clash-with-google-over-student-ai-tools/"
+      }
+    ]
   }
 ]
