@@ -1060,5 +1060,55 @@
         "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact"
       }
     ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of November 29, 2026",
+    "sent": "2026-12-06",
+    "stories": [
+      {
+        "headline": "Claude Code's headless runs now exit with an error when auto mode can't vet an action, and auto-compact drops to about 400K on 1M-context models",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "headline": "Cursor is now Grok Build, and @Cursor mentions in Slack, GitHub and Linear must become @Build from December 7",
+        "url": "https://grok.com/news/cursor-is-now-grok-build"
+      },
+      {
+        "headline": "Rebuilding expired prompt caches after short breaks cost 23.1% of Claude coding-agent bills in a month of proxy traffic, against 9.3% for GPT",
+        "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+      },
+      {
+        "headline": "UT Austin's ext harness lets agents tune their own compaction and budgets, but only through policies a verifier proves safe before loading",
+        "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of November 29, 2026",
+    "sent": "2026-12-06",
+    "stories": [
+      {
+        "headline": "A founder who can't code rebuilt Stateshift with Claude Code and Codex in a couple of weeks and took it from a $5K/month plateau to about $15K/month",
+        "url": "https://www.starterstory.com/stories/i-can-t-code-my-app-makes-15k-month"
+      },
+      {
+        "headline": "HabitKit went from 14% down year on year in June to 39% up in November after dropping a native rewrite and shipping requested features weekly with agents",
+        "url": "https://www.indiehackers.com/post/numbers/a-solo-habit-app-turned-a-slump-into-39-growth-SkdSN0xRRMJmYPQxk2pe"
+      },
+      {
+        "headline": "SIGNUM HQ: 239 people redeemed a free month and none paid, while 2 of 4 store trials converted",
+        "url": "https://www.indiehackers.com/post/239-people-redeemed-a-free-month-of-my-stock-app-and-0-paid-4-started-a-store-trial-and-2-paid-qhFTNeWrvhSL9VuEfXN2"
+      },
+      {
+        "headline": "InTheClips paused its ads and weekly signups fell from 106 to 7, showing that 322 of its 353 signups had been paid for",
+        "url": "https://www.indiehackers.com/post/i-paused-all-ads-signups-went-from-106-a-week-to-7-VfV3L9VSL8PJCY5iRWxF"
+      },
+      {
+        "headline": "DrawSolve's founder wrote 300,000+ lines with agents over five months, then cut the pipeline from 89 steps to 15 when new models arrived in launch week two",
+        "url": "https://drawsolve.com/blog/building-with-ai"
+      }
+    ]
   }
 ]
