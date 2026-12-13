@@ -1188,5 +1188,43 @@
         "url": "https://www.chalkbeat.org/newyork/2026/12/03/nyc-schools-clash-with-google-over-student-ai-tools/"
       }
     ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of December 6, 2026",
+    "sent": "2026-12-13",
+    "stories": [
+      {
+        "headline": "Copilot Fusion picks the models for each turn and tops Artificial Analysis's coding-agent index at $4.13 a task, against $12.61 for Claude Code on Opus 5.5",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+      },
+      {
+        "headline": "GPT-6.3 Astra is now Codex's default model and lands 1 point behind Claude Fable 5.2 on Artificial Analysis at $6.13 a task, against $26.54",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "headline": "Claude Code's sandbox stops reading SSH and cloud credentials by default, and auto mode now ignores hook approvals that come from skills",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "headline": "A catalog of telltale LLM UI patterns and a 'No Slop UI' skill both landed this week as audit passes you paste into an agent",
+        "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of December 6, 2026",
+    "sent": "2026-12-13",
+    "stories": [
+      {
+        "headline": "SoundBoost gets to about $46K a month by letting users hear their AI-mastered track before paying, which converts at 17% against 4% for sign-up-first",
+        "url": "https://www.starterstory.com/stories/how-i-built-it-45k-month-ai-micro-saas"
+      },
+      {
+        "headline": "A 22-year-old solo founder launched Frostbyte, a Linear-style tracker that Claude Code and Codex update directly over MCP, after 12 months of agent-written development",
+        "url": "https://news.ycombinator.com/item?id=50802246"
+      }
+    ]
   }
 ]
