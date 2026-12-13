@@ -1188,5 +1188,79 @@
         "url": "https://www.chalkbeat.org/newyork/2026/12/03/nyc-schools-clash-with-google-over-student-ai-tools/"
       }
     ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "December 7\u201313, 2026",
+    "sent": "2026-12-13",
+    "stories": [
+      {
+        "headline": "Eisenkot sworn in as Israel's prime minister, ending the Netanyahu era",
+        "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+      },
+      {
+        "headline": "Iran widens its Hormuz ban to any ship that calls at Israeli ports",
+        "url": "https://www.timesofisrael.com/liveblog_entry/iran-threatens-ships-that-dock-in-israel-will-be-banned-from-hormuz-for-two-years/"
+      },
+      {
+        "headline": "Fed raises rates to 4.00-4.25% and signals more hikes in 2027",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+        "headline": "Explosions at Serbian explosives plant kill at least 11 and injure more than 1,700",
+        "url": "https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents"
+      },
+      {
+        "headline": "South Korea impeaches its chief justice for the first time",
+        "url": "https://www.koreaherald.com/article/10966022"
+      },
+      {
+        "headline": "Peru's Senate votes to end its informal mining registry despite protests",
+        "url": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5083690"
+      },
+      {
+        "headline": "BepiColombo splits into two orbiters at Mercury",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "December 7\u201313, 2026",
+    "sent": "2026-12-13",
+    "stories": [
+      {
+        "headline": "Mamdani asks Albany for $8 billion in new taxes on millionaires and big corporations",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--"
+      },
+      {
+        "headline": "Kalshi, Polymarket and three other prediction-market firms agree to testify under oath at Monday's Council hearing",
+        "url": "https://council.nyc.gov/press/2026/12/09/3416/"
+      },
+      {
+        "headline": "Fordham Road offset bus lanes finished; real-time arrival screens start going up at 1,400 more bus stops",
+        "url": "https://www.nyc.gov/ur/mayors-office/news/2026/12/fast-buses--mayor-mamdani-completes-long-delayed-fordham-road-of"
+      },
+      {
+        "headline": "\"A Place Inside\": $162 million street-homelessness plan doubles supportive housing placements and moves to area-based encampment response",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-unveils-comprehensive-plan-to-bring-homeless-new-y"
+      },
+      {
+        "headline": "City proposes rule against \"housefishing\": disclose altered listing photos and show the originals",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/12/no-more--housefishing---mamdani-administration-cracks-down-on-fa"
+      },
+      {
+        "headline": "100 more officers a day and a larger National Guard presence in the subway after two killings on the D train",
+        "url": "https://www.amny.com/news/national-guard-nypd-officers-into-subways/"
+      },
+      {
+        "headline": "Council sets Dec 17 vote on Delivery Protection Act, which would make NYC the first city to license delivery companies like Amazon",
+        "url": "https://council.nyc.gov/press/2026/12/10/3422/"
+      },
+      {
+        "headline": "City names roughly 50-member Technology in Schools Coalition on AI and screen time, with no current classroom teachers",
+        "url": "https://www.chalkbeat.org/newyork/2026/12/11/nyc-schools-ai-screen-time-policy-coalition/"
+      }
+    ]
   }
 ]
