@@ -1302,6 +1302,88 @@
     ]
   },
   {
+    "digest": "nyc-weekly",
+    "week": "December 14\u201320, 2026",
+    "sent": "2026-12-20",
+    "stories": [
+      {
+        "headline": "Council grills Kalshi, Polymarket and others under oath, threatens subpoenas",
+        "url": "https://council.nyc.gov/press/2026/12/14/3439/"
+      },
+      {
+        "headline": "Year-end Council meeting tightens Legionnaires rules and expands senior tax breaks",
+        "url": "https://council.nyc.gov/press/2026/12/17/3448/"
+      },
+      {
+        "headline": "MTA board passes 2027 budget that banks on a fare hike",
+        "url": "https://www.amny.com/news/mta-board-approves-budget-concerns-fare-hike/"
+      },
+      {
+        "headline": "Protected bike lanes planned to ring Central Park",
+        "url": "https://nyc.streetsblog.org/2026/12/18/mamdani-central-park-bike-lanes-fifth-avenue"
+      },
+      {
+        "headline": "Landlords appeal ruling that upheld the rent freeze",
+        "url": "https://www.amny.com/law/landlords-appeal-court-upheld-rent-freeze/"
+      },
+      {
+        "headline": "NYPD fast-tracks 200 subway officers as feds join the crackdown",
+        "url": "https://www.amny.com/news/nypd-surge-cops-subways-jacky-liang-murder/"
+      },
+      {
+        "headline": "Rikers overseer floats criminal referrals for falsified jail logs as deaths reach 14",
+        "url": "https://www.amny.com/news/penalties-falsified-records-custody-deaths/"
+      },
+      {
+        "headline": "Council passes Delivery Protection Act, first city licensing of Amazon-style delivery hubs",
+        "url": "https://amny.com/politics/delivery-protection-act-council-passes-amazon"
+      },
+      {
+        "headline": "Mamdani's Best in Class plan: unscreened specialized programs and possible school mergers",
+        "url": "https://www.amny.com/news/mamdani-unveils-best-in-class-education-plan-calling-for-merging-undersized-public-schools-using-unscreened-enrollment-for-specialized-programs/"
+      }
+    ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "December 14\u201320, 2026",
+    "sent": "2026-12-20",
+    "stories": [
+      {
+        "headline": "Iran hits at least eight tankers in a day, the war's highest single-day toll on shipping",
+        "url": "https://gvwire.com/2026/12/17/oil-prices-up-more-than-3-as-middle-east-tanker-attacks-fan-supply-concerns/"
+      },
+      {
+        "headline": "UN Security Council sets terms for UNIFIL's 2027 withdrawal from Lebanon",
+        "url": "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
+      },
+      {
+        "headline": "ECB and Bank of Japan raise rates as the Bank of England narrowly holds",
+        "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+      },
+      {
+        "headline": "Philippine Senate convicts Vice President Sara Duterte and bars her from office",
+        "url": "https://www.pna.gov.ph/article/senate-court-convicts-vp-sara-bars-her-from-public-office"
+      },
+      {
+        "headline": "EU and India sign their free trade agreement after nearly two decades of talks",
+        "url": "https://euronews.com/2026/12/16/eu-and-india-sign-landmark-trade-deal-creating-a-market-of-2-billion-people"
+      },
+      {
+        "headline": "Venezuela pardons 1,007 people but leaves top opposition figures off the list",
+        "url": "https://abcnews.com/International/wireStory/venezuelas-delcy-rodrguez-announces-pardons-1000-people-138926506"
+      },
+      {
+        "headline": "US Congress overrides Trump's veto of the second Epstein files bill",
+        "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
+      },
+      {
+        "headline": "Researchers publish the most detailed wiring map yet of a whole mouse brain",
+        "url": "https://www.nature.com/articles/s41586-026-11381-y"
+      }
+    ]
+  },
+  {
     "digest": "agentic-weekly",
     "week": "Week of December 13, 2026",
     "sent": "2026-12-20",
