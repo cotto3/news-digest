@@ -1300,5 +1300,43 @@
         "url": "https://news.ycombinator.com/item?id=50802246"
       }
     ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of December 13, 2026",
+    "sent": "2026-12-20",
+    "stories": [
+      {
+        "headline": "Claude Code now runs up to 64 subagents at once by default, and setting CLAUDE_CONFIG_DIR now stops ~/.claude instructions from loading",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "headline": "GitHub Copilot's cloud agent now loads your personal skills from a dotfiles repo, and Agent Merge can fix review comments on every PR by repo policy",
+        "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
+      },
+      {
+        "headline": "Codex CLI 0.178 makes exec --json report tool calls and subagent activity, and warns you at 70% and 85% of your spend limit",
+        "url": "https://learn.chatgpt.com/docs/changelog"
+      },
+      {
+        "headline": "Opus 5.5's biology safeguards are flagging routine research code, and one report traced a false flag to words in commit messages",
+        "url": "https://news.ycombinator.com/item?id=50968353"
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of December 13, 2026",
+    "sent": "2026-12-20",
+    "stories": [
+      {
+        "headline": "Five one-time-purchase Mac apps bring in about $10K a month, and 20-25% of their 4,000 users buy more than one",
+        "url": "https://www.starterstory.com/stories/how-i-make-10k-month-building-5-micro-apps"
+      },
+      {
+        "headline": "An 80-year-old non-programmer shipped a Claude app from an iPad on one static page plus one serverless worker, and the front page outran his spending cap",
+        "url": "https://news.ycombinator.com/item?id=50927560"
+      }
+    ]
   }
 ]
