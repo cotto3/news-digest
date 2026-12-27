@@ -1420,5 +1420,59 @@
         "url": "https://news.ycombinator.com/item?id=50927560"
       }
     ]
+  },
+  {
+    "digest": "agentic-weekly",
+    "week": "Week of December 20, 2026",
+    "sent": "2026-12-27",
+    "stories": [
+      {
+        "headline": "About 10,000 malicious agent skills were pushed up the skills.sh charts, and they run a Windows infostealer on install",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      },
+      {
+        "headline": "Claude Code now defaults to Opus 5.6 and Sonnet 5.6 on most plans, and your saved 5.5 effort level doesn't carry over",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "headline": "Claude 5.6 can return HTTP 200 with JSON that breaks your schema, so check the stop reason before you parse",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
+      },
+      {
+        "headline": "Codex CLI 0.180 makes automatic approval review the default for eligible workspace-write sessions",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+      },
+      {
+        "headline": "METR got 85% of injected rogue-agent attempts past Anthropic's blocking classifiers, so put hard limits outside the model",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      }
+    ]
+  },
+  {
+    "digest": "indie-saas-weekly",
+    "week": "Week of December 20, 2026",
+    "sent": "2026-12-27",
+    "stories": [
+      {
+        "headline": "SaaS Pegasus revenue is down 80% in two years, and its founder is leaving indie hacking for paid AI engineering",
+        "url": "https://www.coryzue.com/writing/the-end-of-an-era/"
+      },
+      {
+        "headline": "CutAI's founder scrapped a weak launch, relaunched a month later, and says it reached $600K a month in three months",
+        "url": "https://www.starterstory.com/stories/how-i-built-it-600k-month-ai-app"
+      },
+      {
+        "headline": "Bazzly reaches $63K in monthly recurring revenue on one $199 plan, after pausing signups to protect existing customers",
+        "url": "https://trustmrr.com/startup/bazzly"
+      },
+      {
+        "headline": "Rejigged went from idea to paid LEGO designs with about two days of prompting, because software checks every design",
+        "url": "https://news.ycombinator.com/item?id=51051252"
+      },
+      {
+        "headline": "One developer's bill for an agent-built barcode library: about $3,500 in tokens over six weeks",
+        "url": "https://news.ycombinator.com/item?id=50982148"
+      }
+    ]
   }
 ]
