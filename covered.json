@@ -1474,5 +1474,83 @@
         "url": "https://news.ycombinator.com/item?id=50982148"
       }
     ]
+  },
+  {
+    "digest": "global-weekly",
+    "week": "December 21\u201327, 2026",
+    "sent": "2026-12-27",
+    "stories": [
+      {
+        "headline": "Israel kills Hezbollah's chief of staff as Lebanon's standoff over disarmament deepens",
+        "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know"
+      },
+      {
+        "headline": "Attacks on Gulf shipping spread to gas carriers and anchorages",
+        "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/"
+      },
+      {
+        "headline": "Ebola deaths pass 7,000 in DR Congo",
+        "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+      },
+      {
+        "headline": "Russia strikes Kyiv about an hour after a Christmas truce expires",
+        "url": "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/"
+      },
+      {
+        "headline": "Trump says he will decide on Cuba military action within weeks",
+        "url": "https://www.wlrn.org/americas/2026-12-24/president-trump-tells-nbc-news-he-will-review-cuba-military-action-within-weeks"
+      },
+      {
+        "headline": "Record El Ni\u00f1o brings deadly floods and landslides to South America",
+        "url": "https://www.aljazeera.com/news/2026/12/23/record-el-nino-unleashes-deadly-south-american-floods-ahead-of-holidays"
+      },
+      {
+        "headline": "U.S. and China extend their trade truce to July 10 as a chip export bill tests it",
+        "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+      },
+      {
+        "headline": "UN swears in a caretaker chief after failing to choose a new secretary-general",
+        "url": "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general"
+      }
+    ]
+  },
+  {
+    "digest": "nyc-weekly",
+    "week": "December 21\u201327, 2026",
+    "sent": "2026-12-27",
+    "stories": [
+      {
+        "headline": "Wettest Christmas Eve on record floods the city days before another storm",
+        "url": "https://gothamist.com/news/wettest-christmas-eve-ever-nyc-shatters-rainfall-record"
+      },
+      {
+        "headline": "City Council lays out a plan to allow more than 110,000 new homes",
+        "url": "https://council.nyc.gov/press/2026/12/21/3454/"
+      },
+      {
+        "headline": "New city program will help tenants buy their buildings as affordable co-ops",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-launches--our-home--program-to-turn-rental-buildin"
+      },
+      {
+        "headline": "NYCHA closes $518 million deal to renovate 1,148 Bronx apartments",
+        "url": "https://www.bxtimes.com/nycha-secures-518-million-for-renovations/"
+      },
+      {
+        "headline": "City-run grocery stores will need ongoing subsidies on top of $70 million to build them",
+        "url": "https://www.amny.com/lifestyle/eat-and-drink/nyc-subsidies-mamdani-grocery-store-plan/"
+      },
+      {
+        "headline": "Council sets January 12 hearing on subway safety",
+        "url": "https://council.nyc.gov/press/2026/12/21/3460/"
+      },
+      {
+        "headline": "State opens criminal probe of Far Rockaway hospital over drugs given to pregnant patients",
+        "url": "https://qns.com/2026/12/st-johns-hochul-criminal-probe/"
+      },
+      {
+        "headline": "Teachers union sues to stop pension cuts for 183 disabled paraprofessionals",
+        "url": "https://www.chalkbeat.org/newyork/2026/12/22/nyc-teachers-union-sues-over-paraprofessional-pension-rollback/"
+      }
+    ]
   }
 ]
